@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-vibe="chill">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Function</title>
+<meta name="description" content="Can't decide what to do tonight? Function builds the plan: something to do, somewhere to eat, and a way to end it.">
+<meta name="theme-color" content="#0b1026">
+<meta property="og:title" content="Function">
+<meta property="og:description" content="What's the function tonight? Get a full plan in one tap.">
+<meta property="og:image" content="https://function.softlockedlive.com/icon-512.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<main>
+  <header class="top">
+    <div class="logo" aria-hidden="true">f(x)</div>
+    <div>
+      <h1>Function</h1>
+      <p class="tag">What's the function tonight?</p>
+    </div>
+    <button class="saved-btn" id="savedBtn" type="button">Saved <span id="savedCount">0</span></button>
+  </header>
+
+  <form id="controls" class="controls" autocomplete="off">
+    <fieldset class="seg two">
+      <legend>What kind of night</legend>
+      <label><input type="radio" name="mode" value="hang" checked><span>Hangout</span></label>
+      <label><input type="radio" name="mode" value="date"><span>Double date</span></label>
+    </fieldset>
+
+    <fieldset class="seg four" id="peopleSet">
+      <legend>How many people</legend>
+      <label><input type="radio" name="people" value="2"><span>2</span></label>
+      <label><input type="radio" name="people" value="3"><span>3</span></label>
+      <label><input type="radio" name="people" value="4" checked><span>4</span></label>
+      <label><input type="radio" name="people" value="5"><span>5+</span></label>
+    </fieldset>
+
+    <fieldset class="seg two">
+      <legend>Vibe</legend>
+      <label><input type="radio" name="vibe" value="chill" checked><span>Chill night</span></label>
+      <label><input type="radio" name="vibe" value="hype"><span>Hype night</span></label>
+    </fieldset>
+
+    <fieldset class="seg three">
+      <legend>Budget</legend>
+      <label><input type="radio" name="budget" value="0"><span>Free</span></label>
+      <label><input type="radio" name="budget" value="1" checked><span>Cheap</span></label>
+      <label><input type="radio" name="budget" value="2"><span>Bougie</span></label>
+    </fieldset>
+
+    <label class="switch" id="huzzRow">
+      <span class="switch-text"><b>Huzz</b><small>Girls are coming</small></span>
+      <input type="checkbox" name="huzz">
+      <span class="track" aria-hidden="true"></span>
+    </label>
+
+    <button class="go" id="go" type="submit">Find the function</button>
+  </form>
+
+  <p class="notice" id="notice" hidden></p>
+
+  <section class="plan" id="plan" aria-live="polite" hidden>
+    <ol class="cards" id="cards"></ol>
+    <div class="plan-actions">
+      <button type="button" class="ghost" id="share">Send to the group chat</button>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Boise spots are suggestions. Check hours and prices before you go.</p>
+  </footer>
+</main>
+
+<dialog id="savedSheet" class="sheet" aria-labelledby="savedTitle">
+  <div class="sheet-head">
+    <h2 id="savedTitle">Saved</h2>
+    <button type="button" class="ghost small" id="savedClose">Close</button>
+  </div>
+  <ul class="saved-list" id="savedList"></ul>
+  <p class="empty" id="savedEmpty">Nothing saved yet. Tap the heart on an idea to keep it here.</p>
+  <div class="hidden-row" id="hiddenRow" hidden>
+    <span id="hiddenText"></span>
+    <button type="button" class="ghost small" id="hiddenReset">Bring them back</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="ideas.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
