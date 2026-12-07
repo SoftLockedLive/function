@@ -123,7 +123,7 @@ The palette is a pair of neon night moods. Each has a dark ground, three accent 
 ### Named Rules
 **The Mood Rule.** Every accent use reads `--a1/--a2/--a3`. No component may hard-code a chill or hype hue, or the vibe switch stops repainting it.
 
-**The Three-Light Rule.** An accent fill is always the `135deg` gradient `--a1 → --a2` (the main button adds `--a3`), never a flat accent fill. The one exception is the pressed "saved" state, which is flat `--a2`.
+**The Three-Light Rule.** An accent fill is always the `135deg` gradient `--a1 → --a2` (the main button adds `--a3`), never a flat accent fill. Since 2026-12-07 the gradient fill is reserved for the one main button on screen ("Find the function" on the settings screen, "Send to the group chat" on the plan screen), the logo tile and the "set" check. Selected choices, the huzz track, the saved state and the count pill use solid Moon White instead.
 
 ## Typography
 
@@ -170,7 +170,7 @@ Soft, chunky rounding throughout: 12 px (card buttons, tips), 14 px (choices, sw
 
 ### Segmented choices
 - **Style:** hidden radio inputs over 48 px Glass tiles with 14 px corners and bold centred labels.
-- **Selected:** the accent gradient with on-accent text, a transparent border, scaled to 1.02 (over 0.15 s).
+- **Selected:** solid Moon White with night-coloured text (changed 2026-12-07 so the gradient belongs to the one main button). Pressing scales to 0.97.
 
 ### Huzz switch
 A 60 px Glass row: a bold title and a small muted subtitle, with a 54×32 track on the right. When on, the track takes the accent gradient and the knob slides 22 px and turns on-accent.
@@ -180,6 +180,9 @@ Frosted Glass at 20 px radius with a 14 px blur. Each card has a step label, an 
 
 ### Slot-machine reveal (signature)
 While a plan spins, the titles flicker at 55% opacity with a 0.6 px blur. Then each card "lands" in turn: `scale(.94)` springs to rest with `cubic-bezier(.2, 1.6, .4, 1)` over 0.35 s, plus a 12 ms vibration. The overshoot is deliberate; it is the jackpot moment.
+
+### Plan screen (2026-12-07)
+Rolling a plan folds the settings into one summary row ("4 people · Chill · Cheap" + Change) so only the plan is on screen. The heading reads "Finding the function" while the cards spin, then flips to "The function is set" with a popped gradient check and a [14, 60, 28] vibration: the peak moment. Below the cards, "Send to the group chat" is the gradient main button and "Run it back" a ghost button with a spinner while it rolls. Swapping when only one idea fits shakes the card and says why.
 
 ### Saved sheet
 A bottom `<dialog>` tinted 88% background and 12% white, with a 60% black backdrop. The rows are Glass list items, and a "hidden ideas" footer row offers "Bring them back".

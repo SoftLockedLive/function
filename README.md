@@ -25,3 +25,7 @@ Phones that have the app installed show the new version the second time they ope
 ## Rollback
 
     ssh atlas 'cd /srv/www && mv function.softlockedlive.com .function-bad && mv .function-previous function.softlockedlive.com'
+
+## Link preview image
+
+`site/og-image.png` (1200x630) is rendered from `scripts/og-image.html` by `node scripts/og-image.mjs`. Re-run it after changing that page.

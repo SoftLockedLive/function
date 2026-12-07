@@ -40,6 +40,7 @@
   const recent = [];           // ids shown lately, so rerolls feel fresh
   let plan = [null, null, null]; // one { idea, tip } per slot
   let rolling = false;
+  let fromLink = false;          // plan on screen came from someone else's link
 
   // ---- picking -----------------------------------------------------------------------
   function costOk(idea, s) {
@@ -167,29 +168,66 @@
     })));
   }
 
+  // While a plan rolls, both roll buttons spin and say why they can't be tapped.
+  function setBusy(on) {
+    for (const b of [$("#go"), $("#again")]) {
+      b.disabled = on;
+      b.classList.toggle("busy", on);
+    }
+    $("#go .go-label").textContent = on ? "Finding it" : plan.some(Boolean) ? "Run it back" : "Find the function";
+    $("#again .again-label").textContent = on ? "Rolling" : "Run it back";
+  }
+  // The plan screen: settings fold into one summary line, so the plan is all you see.
+  function showPlan(enter) {
+    const section = $("#plan");
+    const wasHidden = section.hidden;
+    section.hidden = false;
+    setCollapsed(true);
+    if (enter && wasHidden && !still) {
+      section.classList.remove("enter"); void section.offsetWidth; section.classList.add("enter");
+    }
+  }
+  function setLocked(on) {
+    $("#plan").classList.toggle("locked", on);
+    $("#planTitleText").textContent = on ? "The function is set" : "Finding the function";
+  }
+
   async function rollAll() {
     if (rolling) return;
     rolling = true;
-    $("#go").disabled = true;
     $("#notice").hidden = true;
     plan = SLOTS.map((s) => pick(s.key, settings));
-    $("#plan").hidden = false;
     setHash();
-    const go = $("#go");
-    go.textContent = "Finding it";
+    setBusy(true);
+    setLocked(false);
+    showPlan(true);
+    window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
     await reveal([0, 1, 2]);
-    go.textContent = "Run it back";
-    go.disabled = false;
+    setBusy(false);
     rolling = false;
-    if (!still) $("#plan").scrollIntoView({ behavior: "smooth", block: "start" });
+    win();
+  }
+  // Peak-end: the last card landing is the jackpot, so it gets its own beat.
+  function win() {
+    setLocked(true);
+    if (navigator.vibrate) navigator.vibrate([14, 60, 28]);
   }
   async function rerollOne(i) {
     if (rolling) return;
+    const before = plan[i] && plan[i].idea.id;
+    const next = pick(SLOTS[i].key, settings, before);
+    if (before && next && next.idea.id === before) { nope(cards.children[i], "That's the only one that fits"); return; }
     rolling = true;
-    plan[i] = pick(SLOTS[i].key, settings, plan[i] && plan[i].idea.id);
+    plan[i] = next;
     setHash();
     await reveal([i]);
     rolling = false;
+  }
+  // Shake for "can't do that", with the reason in a toast.
+  function nope(node, msg) {
+    toast(msg);
+    if (still || !node) return;
+    node.classList.remove("shake"); void node.offsetWidth; node.classList.add("shake");
   }
 
   // ---- saved and hidden --------------------------------------------------------------
@@ -203,15 +241,18 @@
   }
   function hideIdea(i) {
     const id = plan[i] && plan[i].idea.id;
-    if (!id) return;
+    if (!id || rolling) return;
     hidden.add(id);
     saved.delete(id);
     store.set("hidden", [...hidden]);
     store.set("saved", [...saved]);
     renderSavedCount();
     toast("Won't show that one again");
-    rolling = false;
-    rerollOne(i);
+    rolling = true;
+    plan[i] = pick(SLOTS[i].key, settings);
+    setHash();
+    if (!plan[i]) nope(cards.children[i], "Nothing else fits these settings");
+    reveal([i]).then(() => { rolling = false; });
   }
   function renderSavedCount() { $("#savedCount").textContent = saved.size; }
   function renderSaved() {
@@ -244,14 +285,31 @@
   function setHash() {
     const ids = plan.map((p) => (p ? p.idea.id : "x")).join(".");
     try { history.replaceState(null, "", "#" + ids); } catch {}
+    store.set("last", { ids, at: Date.now() }); // so closing the app mid-night keeps the plan
   }
   function loadHash() {
-    const ids = location.hash.slice(1).split(".");
+    const last = store.get("last", null);
+    let hash = location.hash.slice(1);
+    // Opened from the home screen with no link: bring back tonight's plan (12 hours).
+    if (!hash && last && Date.now() - last.at < 12 * 3600e3) {
+      hash = last.ids;
+      try { history.replaceState(null, "", "#" + hash); } catch {}
+    }
+    fromLink = !!hash && !(last && last.ids === hash);
+    const ids = hash.split(".");
     if (ids.length !== 3) return false;
     const found = ids.map((id, i) => { const idea = byId.get(id); return idea && idea.slot === SLOTS[i].key ? idea : null; });
     if (!found.some(Boolean)) return false;
     plan = found.map((idea) => (idea ? { idea, tip: tipFor(idea, settings) } : null));
     return true;
+  }
+  let shareTimer;
+  function shareDone(label) {
+    const b = $("#share");
+    $("#shareLabel").textContent = label;
+    b.classList.add("done");
+    clearTimeout(shareTimer);
+    shareTimer = setTimeout(() => { b.classList.remove("done"); $("#shareLabel").textContent = "Send to the group chat"; }, 2200);
   }
   async function share() {
     const lines = plan.map((p, i) => (p ? `${i + 1}. ${p.idea.title}` : null)).filter(Boolean);
@@ -259,21 +317,36 @@
     const text = `Tonight's function:\n${lines.join("\n")}`;
     const url = location.href;
     if (navigator.share) {
-      try { await navigator.share({ title: "Function", text, url }); return; }
+      try { await navigator.share({ title: "Function", text, url }); shareDone("Sent"); return; }
       catch (e) { if (e && e.name === "AbortError") return; }
     }
-    try { await navigator.clipboard.writeText(`${text}\n${url}`); toast("Copied. Paste it in the chat"); }
+    try { await navigator.clipboard.writeText(`${text}\n${url}`); shareDone("Copied"); }
     catch { toast("Copy the link from the address bar"); }
   }
 
-  let toastTimer;
-  function toast(msg) {
-    const t = $("#toast");
-    t.textContent = msg;
-    t.classList.add("show");
+  // Toasts wait while you hover them or while the app is in the background.
+  const toastEl = $("#toast");
+  let toastTimer, toastLeft = 0, toastStart = 0;
+  function toastRun() {
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove("show"), 1900);
+    toastStart = Date.now();
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), toastLeft);
   }
+  function toastPause() {
+    if (!toastEl.classList.contains("show")) return;
+    clearTimeout(toastTimer);
+    toastLeft = Math.max(600, toastLeft - (Date.now() - toastStart));
+  }
+  function toastResume() { if (toastEl.classList.contains("show")) toastRun(); }
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    toastLeft = 2200;
+    toastRun();
+  }
+  toastEl.addEventListener("pointerenter", toastPause);
+  toastEl.addEventListener("pointerleave", toastResume);
+  document.addEventListener("visibilitychange", () => (document.hidden ? toastPause() : toastResume()));
 
   // ---- controls ----------------------------------------------------------------------
   const form = $("#controls");
@@ -285,8 +358,21 @@
     form.huzz.checked = settings.huzz;
     syncUi();
   }
+  const BUDGET = ["Free", "Cheap", "Bougie"];
+  function summaryText() {
+    const date = settings.mode === "date";
+    const who = date ? "Double date" : `${settings.people === 5 ? "5+" : settings.people} people`;
+    return [who, settings.vibe === "hype" ? "Hype" : "Chill", BUDGET[settings.budget], !date && settings.huzz ? "Huzz" : ""].filter(Boolean).join(" · ");
+  }
+  function setCollapsed(on) {
+    document.body.classList.toggle("collapsed", on);
+    $("#summary").hidden = !on;
+    $("#summary").setAttribute("aria-expanded", String(!on));
+    $("#summaryText").textContent = summaryText();
+  }
   function syncUi() {
     const date = settings.mode === "date";
+    if ($("#summaryText")) $("#summaryText").textContent = summaryText();
     $("#peopleSet").hidden = date;   // a double date is always four
     $("#huzzRow").hidden = date;     // and the answer to "are girls coming" is yes
     document.documentElement.dataset.vibe = settings.vibe;
@@ -307,6 +393,12 @@
   form.addEventListener("submit", (e) => { e.preventDefault(); rollAll(); });
 
   $("#share").addEventListener("click", share);
+  $("#again").addEventListener("click", rollAll);
+  $("#summary").addEventListener("click", () => {
+    setCollapsed(false);
+    const first = form.querySelector("input:checked");
+    if (first) first.focus({ preventScroll: true });
+  });
   const sheet = $("#savedSheet");
   $("#savedBtn").addEventListener("click", () => { renderSaved(); sheet.showModal(); });
   $("#savedClose").addEventListener("click", () => sheet.close());
@@ -323,12 +415,16 @@
   applySettings();
   renderSavedCount();
   if (loadHash()) {
-    $("#plan").hidden = false;
-    $("#notice").hidden = false;
-    $("#notice").textContent = "This plan came from a link. Tap the button to roll your own.";
+    showPlan(false);
+    setLocked(true);
+    setBusy(false);
+    if (fromLink) {
+      $("#notice").hidden = false;
+      $("#notice").textContent = "This plan came from a link. Run it back to roll your own.";
+    }
     [0, 1, 2].forEach(renderCard);
   }
-  if ("serviceWorker" in navigator && location.protocol === "https:") {
+  if ("serviceWorker" in navigator && window.isSecureContext) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
 })();

@@ -1,7 +1,7 @@
 // Keeps Function working with no signal. Files are served from the cache straight away
 // and refreshed in the background, so a new version shows up on the next open.
-const CACHE = "function-v1";
-const FILES = ["./", "style.css", "app.js", "ideas.js", "manifest.json", "icon.svg", "icon-192.png", "fonts/figtree.woff2"];
+const CACHE = "function-v2";
+const FILES = ["./", "style.css", "app.js", "ideas.js", "manifest.json", "icon.svg", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "fonts/figtree.woff2"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -16,12 +16,14 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
+  const page = e.request.mode === "navigate";
   e.respondWith(
     caches.open(CACHE).then(async (cache) => {
-      const hit = await cache.match(e.request, { ignoreSearch: true });
+      // Any page address (/, /index.html, /?utm=...) falls back to the cached app shell.
+      const hit = (await cache.match(e.request, { ignoreSearch: true })) || (page ? await cache.match("./") : undefined);
       const fresh = fetch(e.request)
         .then((res) => { if (res.ok) cache.put(e.request, res.clone()); return res; })
-        .catch(() => hit);
+        .catch(() => hit || new Response("Offline", { status: 503, headers: { "Content-Type": "text/plain" } }));
       return hit || fresh;
     })
   );

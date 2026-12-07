@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Source for site/og-image.png (1200x630 link preview). Render: node scripts/og-image.mjs -->
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family: "Figtree"; font-weight: 400 700; src: url(../site/fonts/figtree.woff2) format("woff2"); }
+html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+body { background: #0b1026; color: #f2f5ff; font-family: Figtree, sans-serif; position: relative; }
+.glow { position: absolute; border-radius: 50%; filter: blur(110px); }
+.g1 { width: 760px; height: 760px; background: #8b9cff; opacity: .32; left: -300px; top: -420px; }
+.g2 { width: 700px; height: 700px; background: #3b82f6; opacity: .3; right: -260px; bottom: -480px; }
+.wrap { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 520px; gap: 48px; padding: 72px 72px; align-items: center; }
+.logo { width: 112px; height: 112px; border-radius: 30px; display: grid; place-items: center; background: linear-gradient(135deg, #5eead4, #8b9cff); color: #06121f; font: italic 700 46px/1 Figtree; letter-spacing: -.04em; transform: rotate(-6deg); }
+h1 { margin: 34px 0 10px; font-size: 112px; line-height: .9; letter-spacing: -.04em; text-transform: uppercase; }
+p { margin: 0; font-size: 34px; color: #aab3d6; }
+ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+li { padding: 22px 26px; border-radius: 24px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); }
+small { display: block; font-size: 17px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5eead4; }
+b { display: block; margin-top: 4px; font-size: 32px; letter-spacing: -.02em; }
+</style></head><body>
+<div class="glow g1"></div><div class="glow g2"></div>
+<div class="wrap">
+  <div><div class="logo">f(x)</div><h1>Function</h1><p>What's the function tonight?</p></div>
+  <ol>
+    <li><small>1 · First</small><b>Sunset at Camel's Back</b></li>
+    <li><small>2 · Food</small><b>Boise Fry Company</b></li>
+    <li><small>3 · Finish</small><b>Fire pit and bad stories</b></li>
+  </ol>
+</div>
+</body></html>
