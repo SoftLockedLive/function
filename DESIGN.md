@@ -54,7 +54,6 @@ typography:
     lineHeight: 1.5
 rounded:
   none: "0px"
-  check: "2px"
   block: "3px"
 spacing:
   frame: "8px"
@@ -85,10 +84,10 @@ components:
     typography: "{typography.label}"
     width: "4rem"
   checkbox:
-    rounded: "{rounded.check}"
-    size: "28px"
+    textColor: "{colors.dim-day}"
+    height: "3rem"
   checkbox-checked:
-    backgroundColor: "{colors.chill-gold-day}"
+    textColor: "{colors.chill-gold-day}"
   text-action:
     textColor: "{colors.dim-day}"
     typography: "{typography.small}"
@@ -97,9 +96,9 @@ components:
   text-action-pressed:
     textColor: "{colors.chill-gold-day}"
   toast:
-    backgroundColor: "{colors.letter-day}"
-    textColor: "{colors.felt-day}"
-    rounded: "{rounded.block}"
+    backgroundColor: "{colors.felt-day}"
+    textColor: "{colors.chill-gold-day}"
+    rounded: "0"
     padding: "8px 16px"
 ---
 
@@ -111,7 +110,7 @@ components:
 
 The whole app is one ribbed felt board inside an oak frame, the kind people post "TONIGHT: ..." on. Everything that matters is spelled out in pushed-in plastic letters: the wordmark, the question, every setting, the plan. Small print is the only thing that is not a letter piece. There is one screen, one column, and nothing floats above the board except the saved sheet, which is a second piece of the same felt in the same oak.
 
-Day follows the light scheme (pale grey felt, black letters); night follows the dark scheme (black felt, white letters). The vibe setting changes only the accent letters: chill is gold, hype is red and sets every letter piece slightly crooked. The world replaced an earlier gradient, glow and glass look, which the user rejected along with cards; none of that survives.
+Day follows the light scheme (pale grey felt, black letters); night follows the dark scheme (black felt, white letters). The vibe setting changes only the accent letters: chill is gold, hype is red and sets the spelled-out letters (plan header and titles) crooked, up to 5 degrees each way. The world replaced an earlier gradient, glow and glass look, which the user rejected along with cards; none of that survives.
 
 Density is low and vertical: hanging row labels on the left, letters to the right, generous gaps between plan lines. Motion is physical and small: letters drop into their grooves, the board takes a knock when the plan is complete.
 
@@ -138,7 +137,7 @@ A near-monochrome felt-and-letter palette with one accent letter colour that swa
 - **Letter Black / Letter White** (`letter-day`, `letter-night`): letter pieces at full strength: wordmark, plan titles, hover state of dim letters.
 - **Unchosen Letter** (`dim-day`, `dim-night`): unchosen choices, row labels, meta lines, idle actions, footer.
 - **Small Print** (`print-day`, `print-night`): descriptions, tips, notices, empty states.
-- **On Accent** (`on-accent-day`, `on-accent-night`): letters and tick on the solid block and checked checkbox.
+- **On Accent** (`on-accent-day`, `on-accent-night`): letters and tick on the solid block.
 - **Oak** (`oak`) with **Oak Edge** (`oak-edge`): the fixed frame around the viewport and the saved sheet's frame; Oak is also the theme-color, so the browser chrome reads as the top rail of the frame.
 
 ### Named Rules
@@ -175,7 +174,7 @@ A single column board, max 560px, centred, with 20px side gutters and the oak fr
 The board is flat. Depth is physical and tiny: letters cast a 1px shadow onto the felt, the oak frame has an inset edge and a short inset shade where it overhangs the felt, and the solid block sits slightly proud with a soft 2px drop. The saved sheet slides up from the bottom over a dark scrim.
 
 ### Shadow Vocabulary
-- **Letter cast** (`text-shadow: 0 1px 1px rgba(0,0,0,.22)` day, `rgba(0,0,0,.7)` night): every letter piece except letters on the solid block and toast.
+- **Letter cast** (`text-shadow: 0 1px 1px rgba(0,0,0,.22)` day, `rgba(0,0,0,.7)` night): every letter piece except letters on the solid block.
 - **Frame overhang** (`box-shadow: inset 0 0 0 1px oak-edge, inset 0 3px 5px -1px rgba(0,0,0,.35)`): the viewport frame only.
 - **Block lift** (`box-shadow: 0 2px 3px rgba(0,0,0,.3)`): the solid block only.
 
@@ -184,7 +183,7 @@ The board is flat. Depth is physical and tiny: letters cast a 1px shadow onto th
 
 ## Shapes
 
-Square plastic. Corners are 0 everywhere except the solid block and toast (3px) and the checkbox (2px). No borders around content; the only strokes are the oak frame, the 3px checkbox outline, the 3px dash piece under a chosen letter, and the faint 1px rule between saved items.
+Square plastic. Corners are 0 everywhere except the solid block (3px). No borders around content; the only strokes are the oak frame, the 3px dash piece under a chosen letter, and the faint 1px rule between saved items.
 
 ## Components
 
@@ -195,7 +194,7 @@ The only solid shape on the board: full width, accent fill, on-accent letters, 4
 A hanging row label (NIGHT, WHO, VIBE, SPEND, HUZZ) then the choices as letters, each at least 3rem square for touch. Unchosen letters are dim; hover (fine pointers only) brings them to full letter colour. Chosen letters turn accent and a 3px accent dash piece scales in under them (0.18s). Press scales to 0.96. Focus is a 3px accent outline.
 
 ### Checkbox
-A 28px square with a 3px dim stroke and 2px corners; checked fills accent and draws an on-accent tick (stroke-dashoffset, 0.2s). Its text is a letter piece that turns accent when checked.
+Huzz is a real checkbox set as letters, the same as a setting choice: dim letters when off, accent letters with the 3px dash piece when on. No box is drawn.
 
 ### Plan Lines
 Three hanging lines, no containers: accent label (FIRST, FOOD, FINISH), the title in headline letters, then small print (meta, description, tip with an accent bold lead), then plain text actions. A line that cannot change shakes horizontally (0.32s) with the reason in the toast.
@@ -207,7 +206,7 @@ Swap / Save / Never again, Close, Bring them back: small bold text with an optio
 A bottom sheet of the same felt with an oak frame on three sides and square corners, sliding up with the drawer curve (0.32s in, 0.2s out) over a `rgba(10,8,6,.6)` scrim. Saved items are rows of letters with small print beneath, separated by a faint rule.
 
 ### Toast
-A short strip of letters in inverted colours (felt letters on a letter-colour strip, 3px corners) near the bottom frame edge; it rises 12px and fades in.
+A ledge of felt across the bottom of the frame (full width inside the frame, felt texture, 4px oak top edge, radius 0) carrying one line of accent letters. It slides up from the frame edge (0.24s ease-out) and waits while hovered or while the app is in the background.
 
 ### Spelling Motion
 Each letter is its own piece. On a roll, every line is laid out at once and the letters are pressed in left to right: from `translateY(-5px) scale(1.06)` and opacity 0, 0.22s ease-out, staggered per letter by up to 18ms (shortened so a line spells in about 420ms), each line starting 340ms after the last. Small print fades in (0.24s) after its title lands, with a 10ms vibration per line. The win: the header is respelled "The function is set" with SET in accent, the board knocks down 1.5px (0.16s), and the phone vibrates (14, 60, 28ms). In the hype vibe every letter piece carries a fixed per-letter tilt between -3.5 and 4 degrees. Under reduced motion letters are simply there and only colour and opacity fade (0.15s).
