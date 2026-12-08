@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Function icon: a felt letterboard in an oak frame. Letters are drawn paths (no font needed).
+       Maskable variant (full bleed, wider frame so the letters stay in the safe circle). PNGs: scripts/icons.sh -->
+  <defs>
+    <pattern id="rib" width="8" height="14" patternUnits="userSpaceOnUse">
+      <rect y="10" width="8" height="2" fill="#000" fill-opacity=".55"/>
+      <rect y="12" width="8" height="1" fill="#fff" fill-opacity=".06"/>
+    </pattern>
+  </defs>
+  <rect width="512" height="512" rx="0" fill="#8a5c33"/>
+  <rect x="84" y="84" width="344" height="344" rx="4" fill="#1c1b1a"/>
+  <rect x="84" y="84" width="344" height="344" rx="4" fill="url(#rib)"/>
+  <rect x="84" y="84" width="344" height="344" rx="4" fill="none" stroke="#6b4524" stroke-width="4"/>
+  <g fill="#000" fill-opacity=".6" transform="translate(0 6)">
+    <path d="M130 140h120v46h-72v42h57v44h-57v88h-48z"/>
+    <path d="M280 140h46l18 74v-74h46v220h-46l-18-74v74h-46z"/>
+  </g>
+  <g fill="#f2f0ea">
+    <path d="M130 140h120v46h-72v42h57v44h-57v88h-48z"/>
+    <path d="M280 140h46l18 74v-74h46v220h-46l-18-74v74h-46z"/>
+  </g>
+  <rect x="130" y="384" width="260" height="16" fill="#f0bd3a"/>
+</svg>

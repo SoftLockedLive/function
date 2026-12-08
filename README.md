@@ -26,6 +26,10 @@ Phones that have the app installed show the new version the second time they ope
 
     ssh atlas 'cd /srv/www && mv function.softlockedlive.com .function-bad && mv .function-previous function.softlockedlive.com'
 
+## Icons
+
+`site/icon.svg` (and `scripts/icon-maskable.svg` for the maskable one) render to the PNGs with `./scripts/icons.sh` (Inkscape).
+
 ## Link preview image
 
 `site/og-image.png` (1200x630) is rendered from `scripts/og-image.html` by `node scripts/og-image.mjs`. Re-run it after changing that page.
