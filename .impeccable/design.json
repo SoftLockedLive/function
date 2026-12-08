@@ -1,373 +1,448 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-24T21:39:09+00:00",
+  "generatedAt": "2026-12-08T00:07:24+00:00",
   "title": "Design System: Function",
   "extensions": {
     "colorMeta": {
-      "chill-night": {
+      "felt-day": {
         "role": "neutral",
-        "displayName": "Chill Night",
-        "canonical": "#0b1026",
+        "displayName": "Pale Felt",
+        "canonical": "#dcdcd8",
         "tonalRamp": [
-          "#090b10",
-          "#21252f",
-          "#3c4152",
-          "#596077",
-          "#78819e",
-          "#9da4bd",
-          "#c2c9dc",
-          "#eaeefc"
+          "#0b0b0a",
+          "#252523",
+          "#424240",
+          "#61615e",
+          "#82827f",
+          "#a5a5a2",
+          "#c9c9c7",
+          "#eeeeed"
         ]
       },
-      "chill-teal": {
+      "felt-night": {
+        "role": "neutral",
+        "displayName": "Black Felt",
+        "canonical": "#1c1b1a",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252524",
+          "#434241",
+          "#626160",
+          "#838281",
+          "#a6a5a4",
+          "#cac9c8",
+          "#efeeee"
+        ]
+      },
+      "letter-day": {
+        "role": "neutral",
+        "displayName": "Letter Black",
+        "canonical": "#141414",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "letter-night": {
+        "role": "neutral",
+        "displayName": "Letter White",
+        "canonical": "#f2f0ea",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262523",
+          "#43423e",
+          "#63615c",
+          "#84827d",
+          "#a6a5a1",
+          "#cac9c6",
+          "#efeeec"
+        ]
+      },
+      "dim-day": {
+        "role": "neutral",
+        "displayName": "Unchosen Letter (day)",
+        "canonical": "#57554f",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262522",
+          "#43423e",
+          "#63615c",
+          "#84827c",
+          "#a7a5a0",
+          "#cac9c5",
+          "#efeeec"
+        ]
+      },
+      "dim-night": {
+        "role": "neutral",
+        "displayName": "Unchosen Letter (night)",
+        "canonical": "#9d9991",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272521",
+          "#44423d",
+          "#64615a",
+          "#85827b",
+          "#a8a59f",
+          "#cbc9c4",
+          "#f0eeeb"
+        ]
+      },
+      "print-day": {
+        "role": "neutral",
+        "displayName": "Small Print (day)",
+        "canonical": "#34332f",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262523",
+          "#43423f",
+          "#62615d",
+          "#83827e",
+          "#a6a5a1",
+          "#cac9c6",
+          "#efeeec"
+        ]
+      },
+      "print-night": {
+        "role": "neutral",
+        "displayName": "Small Print (night)",
+        "canonical": "#cfccc4",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262522",
+          "#44423d",
+          "#63615b",
+          "#85827b",
+          "#a7a59f",
+          "#cbc9c4",
+          "#efeeeb"
+        ]
+      },
+      "chill-gold-day": {
         "role": "primary",
-        "displayName": "Electric Teal",
-        "canonical": "#5eead4",
+        "displayName": "Chill Gold (day)",
+        "canonical": "#7a5000",
         "tonalRamp": [
-          "#000f0c",
-          "#002d27",
-          "#004f44",
-          "#007365",
-          "#009a87",
-          "#52baa9",
-          "#90dacc",
-          "#c9fbf0"
+          "#140800",
+          "#352001",
+          "#593b0c",
+          "#7f591d",
+          "#a27a41",
+          "#c09f72",
+          "#dfc5a2",
+          "#feebd4"
         ]
       },
-      "chill-periwinkle": {
+      "chill-gold-night": {
         "role": "primary",
-        "displayName": "Periwinkle Glow",
-        "canonical": "#8b9cff",
+        "displayName": "Chill Gold (night)",
+        "canonical": "#f0bd3a",
         "tonalRamp": [
-          "#07091a",
-          "#1c2144",
-          "#343c72",
-          "#4e59a4",
-          "#6a79d7",
-          "#909fed",
-          "#b8c5ff",
-          "#e2ecff"
-        ]
-      },
-      "chill-blue": {
-        "role": "primary",
-        "displayName": "Signal Blue",
-        "canonical": "#3b82f6",
-        "tonalRamp": [
-          "#020a1f",
-          "#0a234c",
-          "#173f80",
-          "#255db7",
-          "#377def",
-          "#6ba4ff",
-          "#9dcaff",
-          "#d0f0ff"
-        ]
-      },
-      "chill-on-accent": {
-        "role": "neutral",
-        "displayName": "Chill On-Accent",
-        "canonical": "#06121f",
-        "tonalRamp": [
-          "#090b0f",
-          "#20262c",
-          "#3a434d",
-          "#566370",
-          "#748495",
-          "#99a7b5",
-          "#c0cad6",
-          "#e8eff8"
-        ]
-      },
-      "chill-muted": {
-        "role": "neutral",
-        "displayName": "Chill Muted",
-        "canonical": "#aab3d6",
-        "tonalRamp": [
-          "#090b11",
-          "#212430",
-          "#3c4153",
-          "#59607a",
-          "#7881a1",
-          "#9da4bf",
-          "#c2c8de",
-          "#eaeefd"
-        ]
-      },
-      "hype-night": {
-        "role": "neutral",
-        "displayName": "Hype Night",
-        "canonical": "#17040f",
-        "tonalRamp": [
-          "#0f090c",
-          "#2c2227",
-          "#4d3c45",
-          "#705a65",
-          "#967988",
-          "#b69daa",
-          "#d6c3cd",
-          "#f8eaf1"
-        ]
-      },
-      "hype-gold": {
-        "role": "secondary",
-        "displayName": "Party Gold",
-        "canonical": "#ffc02e",
-        "tonalRamp": [
-          "#130900",
-          "#362000",
+          "#150800",
+          "#372000",
           "#5c3b00",
-          "#855700",
-          "#b07600",
-          "#cd9c35",
-          "#e9c47d",
-          "#ffebbb"
+          "#835900",
+          "#a67b00",
+          "#c4a04c",
+          "#e1c689",
+          "#ffedc4"
         ]
       },
-      "hype-pink": {
+      "hype-red-day": {
         "role": "secondary",
-        "displayName": "Hot Pink",
-        "canonical": "#ff3d8b",
+        "displayName": "Hype Red (day)",
+        "canonical": "#b3221b",
         "tonalRamp": [
-          "#1d0009",
-          "#490221",
-          "#7a073c",
-          "#af0f59",
-          "#e62078",
-          "#ff6a9c",
-          "#ffa0c2",
-          "#ffd4e9"
+          "#210000",
+          "#4b0504",
+          "#791812",
+          "#ab2c23",
+          "#d35245",
+          "#ed8274",
+          "#ffb0a4",
+          "#ffded5"
         ]
       },
-      "hype-orange": {
+      "hype-red-night": {
         "role": "secondary",
-        "displayName": "Blaze Orange",
-        "canonical": "#ff6a00",
+        "displayName": "Hype Red (night)",
+        "canonical": "#ff5d4a",
         "tonalRamp": [
-          "#1b0300",
-          "#461100",
-          "#752200",
-          "#a83500",
-          "#dc4b00",
-          "#f58047",
-          "#ffaf86",
-          "#ffddc1"
+          "#230000",
+          "#4e0000",
+          "#7e0c05",
+          "#b21f14",
+          "#da4a3a",
+          "#f37e6d",
+          "#ffad9e",
+          "#ffdcd1"
         ]
       },
-      "hype-on-accent": {
+      "on-accent-day": {
         "role": "neutral",
-        "displayName": "Hype On-Accent",
-        "canonical": "#1d0410",
+        "displayName": "On Accent (day)",
+        "canonical": "#f6f5f1",
         "tonalRamp": [
-          "#0f090c",
-          "#2e2126",
-          "#503b44",
-          "#745863",
-          "#9a7685",
-          "#ba9ba7",
-          "#dac1cb",
-          "#fbe9f0"
+          "#0b0b0a",
+          "#252523",
+          "#434240",
+          "#62615e",
+          "#83827f",
+          "#a6a5a2",
+          "#cac9c7",
+          "#efeeed"
         ]
       },
-      "hype-muted": {
+      "on-accent-night": {
         "role": "neutral",
-        "displayName": "Hype Muted",
-        "canonical": "#e3b3c8",
+        "displayName": "On Accent (night)",
+        "canonical": "#1c1b1a",
         "tonalRamp": [
-          "#10090c",
-          "#2f2027",
-          "#523a45",
-          "#785565",
-          "#9f7487",
-          "#be99a9",
-          "#ddc0cc",
-          "#fde8f1"
+          "#0b0b0b",
+          "#252524",
+          "#434241",
+          "#626160",
+          "#838281",
+          "#a6a5a4",
+          "#cac9c8",
+          "#efeeee"
         ]
       },
-      "ink": {
+      "oak": {
         "role": "neutral",
-        "displayName": "Moon White",
-        "canonical": "#f2f5ff",
+        "displayName": "Oak",
+        "canonical": "#8a5c33",
         "tonalRamp": [
-          "#0b0b0d",
-          "#242528",
-          "#404247",
-          "#5f6168",
-          "#7f828b",
-          "#a2a5ac",
-          "#c7c9cf",
-          "#edeef2"
+          "#140801",
+          "#351f0c",
+          "#593a1e",
+          "#805732",
+          "#a47853",
+          "#c29d7f",
+          "#e0c3ac",
+          "#ffeada"
         ]
       },
-      "glass": {
+      "oak-edge": {
         "role": "neutral",
-        "displayName": "Glass",
-        "canonical": "rgba(255, 255, 255, .07)"
-      },
-      "glass-raised": {
-        "role": "neutral",
-        "displayName": "Glass Raised",
-        "canonical": "rgba(255, 255, 255, .12)"
-      },
-      "glass-line": {
-        "role": "neutral",
-        "displayName": "Glass Line",
-        "canonical": "rgba(255, 255, 255, .14)"
+        "displayName": "Oak Edge",
+        "canonical": "#6b4524",
+        "tonalRamp": [
+          "#130802",
+          "#332010",
+          "#563b25",
+          "#7c583b",
+          "#9f795b",
+          "#be9e85",
+          "#ddc4b0",
+          "#fdebdd"
+        ]
       }
     },
     "typographyMeta": {
       "display": {
-        "displayName": "Display",
-        "purpose": "FUNCTION wordmark and sheet titles, uppercase."
+        "displayName": "Wordmark letters",
+        "purpose": "The FUNCTION wordmark only."
       },
       "headline": {
-        "displayName": "Headline",
-        "purpose": "Plan card titles."
+        "displayName": "Board headline letters",
+        "purpose": "Plan header, plan line titles, saved sheet heading."
       },
-      "body": {
-        "displayName": "Body",
-        "purpose": "Descriptions and copy, muted colour."
+      "title": {
+        "displayName": "Letter pieces",
+        "purpose": "The question, setting choices, the solid block, Run it back, saved items."
       },
       "label": {
-        "displayName": "Label",
-        "purpose": "Legends, step names, tip labels; uppercase, tracked."
+        "displayName": "Hanging labels",
+        "purpose": "Row labels and plan line labels (FIRST, FOOD, FINISH)."
+      },
+      "body": {
+        "displayName": "Small print",
+        "purpose": "Descriptions, tips, notices."
+      },
+      "small": {
+        "displayName": "Small print bold",
+        "purpose": "Meta lines and plain text actions."
       }
     },
     "shadows": [
       {
-        "name": "go-glow",
-        "value": "0 10px 34px -10px var(--a2)",
-        "purpose": "Coloured glow under the Find the function button."
+        "name": "letter-cast",
+        "value": "0 1px 1px rgba(0,0,0,.22)",
+        "purpose": "text-shadow on every letter piece (day); night uses rgba(0,0,0,.7)."
       },
       {
-        "name": "go-glow-pulse",
-        "value": "0 10px 48px -6px var(--a2)",
-        "purpose": "Hype mode pulse peak (1.4s loop)."
+        "name": "frame-overhang",
+        "value": "inset 0 0 0 1px #6b4524, inset 0 3px 5px -1px rgba(0,0,0,.35)",
+        "purpose": "The oak frame over the viewport edge."
       },
       {
-        "name": "ambient-blob",
-        "value": "filter: blur(90px) on 70vmax --a1/--a2/--a3 discs, opacity .16-.42",
-        "purpose": "Drifting page atmosphere behind everything."
+        "name": "block-lift",
+        "value": "0 2px 3px rgba(0,0,0,.3)",
+        "purpose": "The one solid block only."
       }
     ],
     "motion": [
       {
-        "name": "land",
-        "value": "cubic-bezier(.2, 1.6, .4, 1) .35s, from scale(.94)",
-        "purpose": "Slot-machine card landing; overshoot is the jackpot moment."
+        "name": "ease-out",
+        "value": "cubic-bezier(.23, 1, .32, 1)",
+        "purpose": "Letter press-in, dash piece, press feedback, knock."
       },
       {
-        "name": "drift",
-        "value": "ease-in-out 18-28s alternate (9s in hype)",
-        "purpose": "Background glow blobs."
+        "name": "ease-drawer",
+        "value": "cubic-bezier(.32, .72, 0, 1)",
+        "purpose": "Saved sheet slide (0.32s in, 0.2s out)."
       },
       {
-        "name": "pulse",
-        "value": "ease-in-out 1.4s infinite",
-        "purpose": "Hype-only main button glow pulse."
+        "name": "letter-press",
+        "value": "from translateY(-5px) scale(1.06) opacity 0; 220ms ease-out; per-letter stagger min(18ms, 420ms / letters); lines 340ms apart",
+        "purpose": "Signature: letters pushed in left to right."
       },
       {
-        "name": "mood-fade",
-        "value": ".5s background-color",
-        "purpose": "Chill/hype repaint."
+        "name": "small-print-fade",
+        "value": "opacity 240ms ease after the title lands",
+        "purpose": "Small print follows its letters."
       },
       {
-        "name": "control",
-        "value": ".15s background, color, transform",
-        "purpose": "Segment selection."
+        "name": "board-knock",
+        "value": "translateY(1.5px) at 40%, 160ms ease-out",
+        "purpose": "Win beat after the header respells 'The function is set'; with vibrate [14, 60, 28]."
+      },
+      {
+        "name": "nope-shake",
+        "value": "translateX -6 / 5 / -2px, 320ms ease-out",
+        "purpose": "A plan line that cannot change."
+      },
+      {
+        "name": "hype-tilt",
+        "value": "rotate -3.5 to 4deg per letter (fixed per character)",
+        "purpose": "Hype vibe sets every letter piece crooked."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animations off; only opacity, color, background-color transitions at 150ms",
+        "purpose": "Letters are simply there."
       }
     ],
     "breakpoints": [
       {
-        "name": "column",
-        "value": "540px"
+        "name": "board-max",
+        "value": "560px"
+      },
+      {
+        "name": "label-collapse",
+        "value": "container max-width 19rem"
       }
     ]
   },
   "components": [
     {
-      "name": "Find the function",
+      "name": "The Solid Block",
       "kind": "button",
-      "refersTo": "button-go",
-      "description": "The one primary action: three-stop gradient, glow, uppercase.",
-      "html": "<button class=\"ds-go\">Find the function</button>",
-      "css": ".ds-go{--a1:#5eead4;--a2:#8b9cff;--a3:#3b82f6;width:100%;min-height:64px;border:0;border-radius:18px;background:linear-gradient(135deg,var(--a1),var(--a2) 60%,var(--a3));color:#06121f;font:700 21px/1 Figtree,system-ui,sans-serif;letter-spacing:-.01em;text-transform:uppercase;box-shadow:0 10px 34px -10px var(--a2);transition:transform .12s,filter .2s;cursor:pointer}.ds-go:active{transform:scale(.97)}.ds-go:focus-visible{outline:3px solid #f2f5ff;outline-offset:2px}"
+      "refersTo": "button-block",
+      "description": "The only solid shape on the board: Find the function / Send to the group chat.",
+      "html": "<button class=\"ds-block\">Find the function</button>",
+      "css": ".ds-block{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.07em;display:flex;align-items:center;justify-content:center;width:100%;min-height:4rem;padding:10px 16px;border:0;border-radius:3px;background:#7a5000;color:#f6f5f1;font-size:1.625rem;line-height:1.05;letter-spacing:.08em;box-shadow:0 2px 3px rgba(0,0,0,.3);cursor:pointer;transition:transform .12s cubic-bezier(.23,1,.32,1)}.ds-block:active{transform:scale(.97)}.ds-block:focus-visible{outline:3px solid #7a5000;outline-offset:3px}"
     },
     {
-      "name": "Segmented choice",
+      "name": "Setting Row",
       "kind": "chip",
-      "refersTo": "segment-option",
-      "description": "Equal-width radio tiles; selected takes the accent gradient.",
-      "html": "<div class=\"ds-seg\"><label><input type=\"radio\" name=\"v\" checked><span>Chill night</span></label><label><input type=\"radio\" name=\"v\"><span>Hype night</span></label></div>",
-      "css": ".ds-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-family:Figtree,system-ui,sans-serif;color:#f2f5ff;background:#0b1026;padding:12px}.ds-seg label{position:relative;display:block}.ds-seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}.ds-seg span{display:grid;place-items:center;min-height:48px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-weight:700;transition:background .15s,color .15s,transform .15s}.ds-seg input:checked+span{background:linear-gradient(135deg,#5eead4,#8b9cff);color:#06121f;border-color:transparent;transform:scale(1.02)}.ds-seg input:focus-visible+span{outline:3px solid #f2f5ff;outline-offset:2px}"
+      "refersTo": "letter-choice",
+      "description": "Hanging row label then letter choices; chosen = accent letters with a 3px dash piece.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-label\">Vibe</span><div class=\"ds-opts\"><label><input type=\"radio\" name=\"ds-v\" checked><span>Chill</span></label><label><input type=\"radio\" name=\"ds-v\"><span>Hype</span></label></div></div>",
+      "css": ".ds-row{background-color:#dcdcd8;display:grid;grid-template-columns:4rem 1fr;align-items:center;column-gap:8px;padding:4px 12px}.ds-label{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.07em;font-size:1rem;letter-spacing:.12em;color:#57554f;text-shadow:0 1px 1px rgba(0,0,0,.22)}.ds-opts{display:flex;gap:0 4px;margin-left:-8px}.ds-opts label{position:relative;display:block}.ds-opts input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}.ds-opts span{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.07em;position:relative;display:flex;align-items:center;justify-content:center;min-height:3rem;min-width:3rem;padding:0 8px;font-size:1.5rem;color:#57554f;text-shadow:0 1px 1px rgba(0,0,0,.22);transition:color .15s ease}.ds-opts span::after{content:'';position:absolute;left:8px;right:8px;bottom:5px;height:3px;background:#7a5000;transform:scaleX(0);transition:transform .18s cubic-bezier(.23,1,.32,1)}.ds-opts label:hover span{color:#141414}.ds-opts input:checked+span{color:#7a5000}.ds-opts input:checked+span::after{transform:scaleX(1)}.ds-opts input:focus-visible+span{outline:3px solid #7a5000;outline-offset:1px}"
     },
     {
-      "name": "Plan card",
-      "kind": "card",
-      "refersTo": "plan-card",
-      "description": "Frosted glass card with step label, Boise badge, title, description, tip.",
-      "html": "<div class=\"ds-card\"><div class=\"ds-top\"><span class=\"ds-step\">Do</span><span class=\"ds-badge\">Boise</span></div><h3>Sunset at Camel's Back</h3><p>Climb the hill and watch the sun drop behind the city.</p><div class=\"ds-tip\"><b>Tip</b>Bring a blanket.</div></div>",
-      "css": ".ds-card{padding:16px 16px 12px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);color:#f2f5ff;font:16px/1.45 Figtree,system-ui,sans-serif}.ds-top{display:flex;gap:8px;align-items:center;margin-bottom:6px}.ds-step{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#5eead4}.ds-badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid #5eead4;color:#5eead4}.ds-card h3{margin:0;font-size:22px;line-height:1.15;font-weight:700;letter-spacing:-.02em}.ds-card p{margin:6px 0 0;color:#aab3d6}.ds-tip{margin-top:10px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.12);font-size:14px}.ds-tip b{display:block;color:#5eead4;font-size:11px;letter-spacing:.09em;text-transform:uppercase}"
+      "name": "Checkbox",
+      "kind": "input",
+      "refersTo": "checkbox",
+      "description": "28px square, 2px corners; checked fills accent with an on-accent tick.",
+      "html": "<label class=\"ds-check\"><input type=\"checkbox\"><span class=\"ds-box\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></span><span class=\"ds-check-text\">Girls are coming</span></label>",
+      "css": ".ds-check{background-color:#dcdcd8;position:relative;display:flex;align-items:center;gap:12px;min-height:3rem;padding:0 12px;cursor:pointer}.ds-check input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}.ds-box{display:grid;place-items:center;width:28px;height:28px;border:3px solid #57554f;border-radius:2px;transition:background-color .15s,border-color .15s}.ds-box svg{width:20px;height:20px}.ds-box path{fill:none;stroke:#f6f5f1;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset .2s cubic-bezier(.23,1,.32,1)}.ds-check-text{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.07em;font-size:1.375rem;color:#57554f;text-shadow:0 1px 1px rgba(0,0,0,.22)}.ds-check input:checked~.ds-box{background:#7a5000;border-color:#7a5000}.ds-check input:checked~.ds-box path{stroke-dashoffset:0}.ds-check input:checked~.ds-check-text{color:#7a5000}.ds-check input:focus-visible~.ds-box{outline:3px solid #7a5000;outline-offset:1px}"
     },
     {
-      "name": "Ghost button",
-      "kind": "button",
-      "refersTo": "button-ghost",
-      "description": "Secondary action, e.g. Send to the group chat.",
-      "html": "<button class=\"ds-ghost\">Send to the group chat</button>",
-      "css": ".ds-ghost{width:100%;min-height:52px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.14);color:#f2f5ff;font:700 16px Figtree,system-ui,sans-serif;cursor:pointer}.ds-ghost:hover{background:rgba(255,255,255,.16)}.ds-ghost:focus-visible{outline:3px solid #f2f5ff;outline-offset:2px}"
-    },
-    {
-      "name": "Huzz switch",
+      "name": "Plan Line",
       "kind": "custom",
-      "description": "Toggle row; on state takes the accent gradient.",
-      "html": "<label class=\"ds-sw\"><span><b>Huzz</b><small>Girls are coming</small></span><input type=\"checkbox\" checked><span class=\"ds-tr\"></span></label>",
-      "css": ".ds-sw{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#f2f5ff;font-family:Figtree,system-ui,sans-serif;cursor:pointer}.ds-sw b{display:block;font-size:17px}.ds-sw small{color:#aab3d6;font-size:13px}.ds-sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}.ds-tr{flex:none;width:54px;height:32px;border-radius:999px;background:rgba(255,255,255,.12);position:relative;transition:background .2s}.ds-tr::after{content:\"\";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#f2f5ff;transition:transform .2s}.ds-sw input:checked+.ds-tr{background:linear-gradient(135deg,#5eead4,#8b9cff)}.ds-sw input:checked+.ds-tr::after{transform:translateX(22px);background:#06121f}.ds-sw input:focus-visible+.ds-tr{outline:3px solid #f2f5ff;outline-offset:2px}"
+      "refersTo": "row-label",
+      "description": "A hanging plan line: accent label, title letters, small print, plain text actions. No container.",
+      "html": "<div class=\"ds-part\"><span class=\"ds-part-label\">First</span><div><h3 class=\"ds-part-title\">Sunset at Camel's Back</h3><p class=\"ds-meta\">Free · 20 min drive</p><p class=\"ds-desc\">Walk up before the sun drops and claim the bench at the top.</p><div class=\"ds-acts\"><button>Swap</button><button aria-pressed=\"true\">Save</button><button>Never again</button></div></div></div>",
+      "css": ".ds-part{background-color:#dcdcd8;display:grid;grid-template-columns:4rem 1fr;column-gap:8px;padding:12px;color:#141414;font:1rem/1.5 'Atkinson Hyperlegible',system-ui,sans-serif}.ds-part-label{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.07em;font-size:1.0625rem;letter-spacing:.12em;color:#7a5000;padding-top:.55rem;text-shadow:0 1px 1px rgba(0,0,0,.22)}.ds-part-title{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.07em;margin:0;font-size:2rem;line-height:1.08;text-shadow:0 1px 1px rgba(0,0,0,.22)}.ds-meta{margin:4px 0 0;color:#57554f;font-size:.875rem;font-weight:700}.ds-desc{margin:6px 0 0;color:#34332f;max-width:34em}.ds-acts{display:flex;gap:0 6px;margin:4px 0 0 -6px}.ds-acts button{min-height:44px;padding:0 6px;border:0;background:none;font:700 .875rem 'Atkinson Hyperlegible',system-ui,sans-serif;color:#57554f;cursor:pointer;transition:color .15s,transform .12s}.ds-acts button:hover{color:#141414}.ds-acts button:active{transform:scale(.97)}.ds-acts button[aria-pressed=true]{color:#7a5000}.ds-acts button:focus-visible{outline:3px solid #7a5000;outline-offset:3px}"
+    },
+    {
+      "name": "Wordmark Row",
+      "kind": "nav",
+      "refersTo": "row-label",
+      "description": "The FUNCTION wordmark with the Saved count as letters, top of the board inside the oak frame.",
+      "html": "<header class=\"ds-top\"><span class=\"ds-wordmark\">Function</span><button class=\"ds-saved\">Saved <span>3</span></button></header>",
+      "css": ".ds-top{background-color:#dcdcd8;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border:8px solid #8a5c33}.ds-wordmark{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.07em;font-size:2.25rem;line-height:1;letter-spacing:.14em;color:#141414;text-shadow:0 1px 1px rgba(0,0,0,.22)}.ds-saved{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.07em;min-height:44px;border:0;background:none;font-size:1.125rem;color:#57554f;text-shadow:0 1px 1px rgba(0,0,0,.22);cursor:pointer}.ds-saved span{color:#7a5000}.ds-saved:hover{color:#141414}.ds-saved:focus-visible{outline:3px solid #7a5000;outline-offset:3px}"
+    },
+    {
+      "name": "Toast",
+      "kind": "custom",
+      "refersTo": "toast",
+      "description": "Short strip of inverted letters near the bottom frame edge.",
+      "html": "<div class=\"ds-toast\">That's the only one that fits</div>",
+      "css": ".ds-toast{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.07em;display:inline-block;padding:8px 16px;border-radius:3px;background:#141414;color:#dcdcd8;font-size:1.125rem;letter-spacing:.1em}"
     }
   ],
   "narrative": {
-    "northStar": "Two Nights, One Room",
-    "overview": "Function deliberately looks like a party. It has one layout and two moods, and the `<html data-vibe>` switch swaps them. **Chill** is a deep navy night with teal, periwinkle and blue light. **Hype** is a near-black wine night with gold, hot pink and orange. Whichever mood is on, it tints the whole page: the blurred light blobs drifting behind everything, the gradient on the selected controls, the big \"Find the function\" button and the phone's browser theme colour. The owner chose this loud look on purpose. It is NOT the SoftLocked brand palette.\n\nThe page is one narrow phone column (max 540 px). It has big chunky choice tiles, frosted-glass cards over the glow, and heavy uppercase Figtree headings. The plan \"lands\" like a slot machine: titles flicker and blur, then each card pops in with a short overshoot and a 12 ms buzz.",
+    "northStar": "The Felt Letterboard",
+    "overview": "**Creative North Star: \"The Felt Letterboard\"**\n\nThe whole app is one ribbed felt board inside an oak frame, the kind people post \"TONIGHT: ...\" on. Everything that matters is spelled out in pushed-in plastic letters: the wordmark, the question, every setting, the plan. Small print is the only thing that is not a letter piece. There is one screen, one column, and nothing floats above the board except the saved sheet, which is a second piece of the same felt in the same oak.\n\nDay follows the light scheme (pale grey felt, black letters); night follows the dark scheme (black felt, white letters). The vibe setting changes only the accent letters: chill is gold, hype is red and sets every letter piece slightly crooked. The world replaced an earlier gradient, glow and glass look, which the user rejected along with cards; none of that survives.\n\nDensity is low and vertical: hanging row labels on the left, letters to the right, generous gaps between plan lines. Motion is physical and small: letters drop into their grooves, the board takes a knock when the plan is complete.",
     "keyCharacteristics": [
-      "Two complete colour moods on one set of variables; switching the vibe repaints the whole page.",
-      "Coloured glow is the atmosphere: the drifting blurred blobs plus a glow under the main button. These are intentional, not decoration added by default.",
-      "Frosted glass surfaces (white at 7–12% over the glow, 14 px backdrop blur).",
-      "Thumb-sized, rounded, chunky controls.",
-      "Uppercase, tightly tracked display type; casual sentence-case body copy."
+      "Ribbed felt surface drawn with SVG noise and a 7px rib, never a gradient.",
+      "Barlow Condensed caps as letter pieces, letter-spaced, with a tiny cast shadow.",
+      "One accent letter colour per vibe and scheme; colour appears nowhere else except the one solid block.",
+      "Hanging row labels and plain lines instead of cards, boxes or chips.",
+      "Square plastic corners.",
+      "Letters pressed in left to right as the signature motion."
     ],
     "rules": [
       {
-        "name": "The Mood Rule",
-        "body": "Every accent use reads `--a1/--a2/--a3`. No component may hard-code a chill or hype hue, or the vibe switch stops repainting it.",
+        "name": "The Accent Letter Rule",
+        "body": "Colour appears only as accent letters (and their dash piece or tick) or as the one solid block. Nothing else is tinted.",
         "section": "colors"
       },
       {
-        "name": "The Three-Light Rule",
-        "body": "An accent fill is always the `135deg` gradient `--a1 → --a2` (the main button adds `--a3`), never a flat accent fill. The one exception is the pressed \"saved\" state, which is flat `--a2`.",
+        "name": "The One Accent Rule",
+        "body": "Exactly one accent is live at a time: gold for chill, red for hype, each with its own day and night value. Never show both.",
         "section": "colors"
       },
       {
-        "name": "The Shout Rule",
-        "body": "Uppercase belongs to display, labels and the main button. Idea titles and descriptions stay in sentence case so they read like a friend talking.",
+        "name": "The No Gradient Rule",
+        "body": "No gradients, glow or glass anywhere: not on surfaces, buttons, text or the backdrop. Texture comes from the drawn felt only.",
+        "section": "colors"
+      },
+      {
+        "name": "The Letter Piece Rule",
+        "body": "Anything that is a word on the board (labels, choices, headings, buttons, toasts) is Barlow Condensed, uppercase, tracked at least 0.07em, with the small letter shadow. Running sentences are Atkinson, never letter pieces.",
         "section": "typography"
       },
       {
-        "name": "The Intentional Glow Rule",
-        "body": "The coloured glow (blobs and the button glow) is the brand's party light. The owner asked for a loud party look. Keep it, tie it to the mood variables, and don't add glows anywhere else.",
+        "name": "The Felt Is The Floor Rule",
+        "body": "No surface is raised above the felt except the one solid block and the saved sheet. No floating panels, no layered cards.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** take every accent from `--a1/--a2/--a3` so chill/hype repaints it.",
-      "**Do** keep controls thumb-sized: at least 44 px for actions, 48 px for choices, 64 px for the main button.",
-      "**Do** keep the slot-machine overshoot on the card landing, and keep `prefers-reduced-motion` turning every animation off.",
-      "**Do** keep the update to the `theme-color` meta tag when the vibe changes, so the phone's chrome matches."
+      "**Do** build every new control as letters on the board: a hanging label plus letter choices, or a plain text action.",
+      "**Do** mark state with accent letters and a dash piece or tick, never with a filled chip.",
+      "**Do** keep the felt texture as the SVG fractal-noise grain plus the 7px rib pattern via data URIs.",
+      "**Do** give every touch target at least 44px (letter choices 3rem).",
+      "**Do** swap the accent by vibe and by scheme together: chill gold or hype red, each with its own day and night value.",
+      "**Do** keep reduced motion to instant letters with colour and opacity fades only."
     ],
     "donts": [
-      "**Don't** bring in the SoftLocked cyan/magenta palette or its glitch styling; Function has its own identity.",
-      "**Don't** spread glow beyond the background blobs and the main button.",
-      "**Don't** add a second typeface; loudness comes from weight and case.",
-      "**Don't** use flat accent fills where the gradient is the convention (except the pressed \"saved\" state)."
+      "**Don't** use gradients, glow or glass anywhere.",
+      "**Don't** wrap content in boxes or cards; plan lines and settings hang on the felt.",
+      "**Don't** add a second solid block or colour any surface; colour lives only in accent letters and the one solid block.",
+      "**Don't** round corners beyond 3px.",
+      "**Don't** set running sentences in Barlow Condensed caps, or words on the board in Atkinson."
     ]
   }
 }

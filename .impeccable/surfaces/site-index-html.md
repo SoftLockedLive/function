@@ -19,7 +19,7 @@ STORY: Read the board's question, set five letter rows (night, who, vibe, spend,
 
 FIRST VIEWPORT: Oak frame edge; FUNCTION wordmark row with SAVED count top right; five setting rows, each a hanging row label then the choices as letters (chosen in accent with a dash under it); the full-width accent block "FIND THE FUNCTION" at the bottom of the rows.
 
-FORM: felt letterboard (cinema-marquee family), 7th of my grounded list (1 diner receipt, 2 admit-one stub, 3 gig flyer, 4 photo-booth strip, 5 mixtape J-card, 6 bus transfer, 7 letterboard). seed:90970b62936ecdff. Challengers: J-card competitive (audience) but declined for clarity; terminal-yellow wayfinding declined, donated "one decision per band, monumental"; exposure record, lexicon, doujin catalog, Crouwel grid declined.
+FORM: felt letterboard (cinema-marquee family), 7th of my grounded list (1 diner receipt, 2 admit-one stub, 3 gig flyer, 4 photo-booth strip, 5 mixtape J-card, 6 bus transfer, 7 letterboard). seed:07cb1c893a620cd5. Challengers: J-card competitive (audience) but declined for clarity; terminal-yellow wayfinding declined, donated "one decision per band, monumental"; exposure record, lexicon, doujin catalog, Crouwel grid declined.
 
 Signature motion: letters pressed in left to right (translate -4px + opacity, 18ms stagger); win = header respelled THE FUNCTION IS SET with SET in accent and a 1px board knock.
 

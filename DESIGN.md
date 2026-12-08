@@ -1,202 +1,230 @@
 ---
 name: Function
-description: "What's the function tonight? A full night plan in one tap."
+description: "What's the function tonight? The plan, spelled out on a felt letterboard."
 colors:
-  chill-night: "#0b1026"
-  chill-teal: "#5eead4"
-  chill-periwinkle: "#8b9cff"
-  chill-blue: "#3b82f6"
-  chill-on-accent: "#06121f"
-  chill-muted: "#aab3d6"
-  hype-night: "#17040f"
-  hype-gold: "#ffc02e"
-  hype-pink: "#ff3d8b"
-  hype-orange: "#ff6a00"
-  hype-on-accent: "#1d0410"
-  hype-muted: "#e3b3c8"
-  ink: "#f2f5ff"
-  glass: "rgba(255, 255, 255, .07)"
-  glass-raised: "rgba(255, 255, 255, .12)"
-  glass-line: "rgba(255, 255, 255, .14)"
+  felt-day: "#dcdcd8"
+  felt-night: "#1c1b1a"
+  letter-day: "#141414"
+  letter-night: "#f2f0ea"
+  dim-day: "#57554f"
+  dim-night: "#9d9991"
+  print-day: "#34332f"
+  print-night: "#cfccc4"
+  chill-gold-day: "#7a5000"
+  chill-gold-night: "#f0bd3a"
+  hype-red-day: "#b3221b"
+  hype-red-night: "#ff5d4a"
+  on-accent-day: "#f6f5f1"
+  on-accent-night: "#1c1b1a"
+  oak: "#8a5c33"
+  oak-edge: "#6b4524"
 typography:
   display:
-    fontFamily: "Figtree, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "30px"
-    fontWeight: 700
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontSize: "2.25rem"
+    fontWeight: 600
     lineHeight: 1
-    letterSpacing: "-.03em"
+    letterSpacing: "0.14em"
   headline:
-    fontFamily: "Figtree, system-ui, sans-serif"
-    fontSize: "22px"
-    fontWeight: 700
-    lineHeight: 1.15
-    letterSpacing: "-.02em"
-  body:
-    fontFamily: "Figtree, system-ui, sans-serif"
-    fontSize: "16px"
-    fontWeight: 400
-    lineHeight: 1.45
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontSize: "2rem"
+    fontWeight: 600
+    lineHeight: 1.08
+    letterSpacing: "0.07em"
+  title:
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 600
+    lineHeight: 1.1
+    letterSpacing: "0.07em"
   label:
-    fontFamily: "Figtree, system-ui, sans-serif"
-    fontSize: "12px"
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 600
+    letterSpacing: "0.12em"
+  body:
+    fontFamily: "Atkinson Hyperlegible, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  small:
+    fontFamily: "Atkinson Hyperlegible, system-ui, sans-serif"
+    fontSize: "0.875rem"
     fontWeight: 700
-    letterSpacing: ".09em"
+    lineHeight: 1.5
 rounded:
-  sm: "12px"
-  md: "14px"
-  lg: "16px"
-  card: "20px"
-  sheet: "24px"
-  pill: "999px"
+  none: "0px"
+  check: "2px"
+  block: "3px"
 spacing:
-  xs: "6px"
-  sm: "12px"
-  md: "16px"
-  lg: "22px"
+  frame: "8px"
+  gutter: "20px"
+  row-gap: "6px"
+  label-gap: "8px"
+  section: "18px"
+  line-gap: "26px"
 components:
-  button-go:
-    textColor: "{colors.chill-on-accent}"
-    rounded: "{rounded.lg}"
-    height: "64px"
-    typography: "{typography.headline}"
-  segment-option:
-    backgroundColor: "{colors.glass}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
-    height: "48px"
-  plan-card:
-    backgroundColor: "{colors.glass}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.card}"
-    padding: "16px 16px 12px"
-  button-ghost:
-    backgroundColor: "{colors.glass-raised}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.lg}"
-    height: "52px"
-  chip-badge:
-    textColor: "{colors.chill-muted}"
-    rounded: "{rounded.pill}"
-    padding: "2px 8px"
+  button-block:
+    backgroundColor: "{colors.chill-gold-day}"
+    textColor: "{colors.on-accent-day}"
+    typography: "{typography.title}"
+    rounded: "{rounded.block}"
+    padding: "10px 16px"
+    height: "4rem"
+    width: "100%"
+  letter-choice:
+    textColor: "{colors.dim-day}"
+    typography: "{typography.title}"
+    rounded: "{rounded.none}"
+    padding: "0 8px"
+    height: "3rem"
+  letter-choice-chosen:
+    textColor: "{colors.chill-gold-day}"
+  row-label:
+    textColor: "{colors.dim-day}"
+    typography: "{typography.label}"
+    width: "4rem"
+  checkbox:
+    rounded: "{rounded.check}"
+    size: "28px"
+  checkbox-checked:
+    backgroundColor: "{colors.chill-gold-day}"
+  text-action:
+    textColor: "{colors.dim-day}"
+    typography: "{typography.small}"
+    padding: "0 6px"
+    height: "44px"
+  text-action-pressed:
+    textColor: "{colors.chill-gold-day}"
+  toast:
+    backgroundColor: "{colors.letter-day}"
+    textColor: "{colors.felt-day}"
+    rounded: "{rounded.block}"
+    padding: "8px 16px"
 ---
-
-<!-- DRAFT from a code scan of site/style.css and index.html. The North Star name and the colour names are suggestions, not yet confirmed by the owner. -->
 
 # Design System: Function
 
 ## Overview
 
-**Creative North Star: "Two Nights, One Room"** (draft; other options: "Group Chat Neon", "The Party Switch")
+**Creative North Star: "The Felt Letterboard"**
 
-Function deliberately looks like a party. It has one layout and two moods, and the `<html data-vibe>` switch swaps them. **Chill** is a deep navy night with teal, periwinkle and blue light. **Hype** is a near-black wine night with gold, hot pink and orange. Whichever mood is on, it tints the whole page: the blurred light blobs drifting behind everything, the gradient on the selected controls, the big "Find the function" button and the phone's browser theme colour. The owner chose this loud look on purpose. It is NOT the SoftLocked brand palette.
+The whole app is one ribbed felt board inside an oak frame, the kind people post "TONIGHT: ..." on. Everything that matters is spelled out in pushed-in plastic letters: the wordmark, the question, every setting, the plan. Small print is the only thing that is not a letter piece. There is one screen, one column, and nothing floats above the board except the saved sheet, which is a second piece of the same felt in the same oak.
 
-The page is one narrow phone column (max 540 px). It has big chunky choice tiles, frosted-glass cards over the glow, and heavy uppercase Figtree headings. The plan "lands" like a slot machine: titles flicker and blur, then each card pops in with a short overshoot and a 12 ms buzz.
+Day follows the light scheme (pale grey felt, black letters); night follows the dark scheme (black felt, white letters). The vibe setting changes only the accent letters: chill is gold, hype is red and sets every letter piece slightly crooked. The world replaced an earlier gradient, glow and glass look, which the user rejected along with cards; none of that survives.
+
+Density is low and vertical: hanging row labels on the left, letters to the right, generous gaps between plan lines. Motion is physical and small: letters drop into their grooves, the board takes a knock when the plan is complete.
 
 **Key Characteristics:**
-- Two complete colour moods on one set of variables; switching the vibe repaints the whole page.
-- Coloured glow is the atmosphere: the drifting blurred blobs plus a glow under the main button. These are intentional, not decoration added by default.
-- Frosted glass surfaces (white at 7–12% over the glow, 14 px backdrop blur).
-- Thumb-sized, rounded, chunky controls.
-- Uppercase, tightly tracked display type; casual sentence-case body copy.
+- Ribbed felt surface drawn with SVG noise and a 7px rib, never a gradient.
+- Barlow Condensed caps as letter pieces, letter-spaced, with a tiny cast shadow.
+- One accent letter colour per vibe and scheme; colour appears nowhere else except the one solid block.
+- Hanging row labels and plain lines instead of cards, boxes or chips.
+- Square plastic corners.
+- Letters pressed in left to right as the signature motion.
 
 ## Colors
 
-The palette is a pair of neon night moods. Each has a dark ground, three accent lights that always appear together as gradients, and a dark "on-accent" ink.
+A near-monochrome felt-and-letter palette with one accent letter colour that swaps by vibe and by scheme.
 
 ### Primary
-- **Chill: Electric Teal** (#5eead4): the first stop of every accent gradient, step labels ("DO / EAT / END"), tip labels, the Boise badge and the saved-count pill.
-- **Chill: Periwinkle Glow** (#8b9cff): the second gradient stop, the largest glow blob, the main button's glow and the pressed "saved" state.
-- **Chill: Signal Blue** (#3b82f6): the third stop on the main button, and the lower glow blob.
+- **Chill Gold** (day `chill-gold-day`, night `chill-gold-night`): the default accent letters: the chosen setting, its dash piece, the plan line labels (FIRST, FOOD, FINISH), the SET in the win header, pressed actions, the saved count, focus outlines, and the fill of the one solid block. The day value is deepened so it reads on pale felt.
 
-### Secondary (the Hype mood, the same roles)
-- **Hype: Party Gold** (#ffc02e): takes Electric Teal's role.
-- **Hype: Hot Pink** (#ff3d8b): takes Periwinkle Glow's role.
-- **Hype: Blaze Orange** (#ff6a00): takes Signal Blue's role.
+### Secondary
+- **Hype Red** (day `hype-red-day`, night `hype-red-night`): replaces Chill Gold in every accent role when the vibe is hype. It is a swap, never a second accent alongside gold.
 
 ### Neutral
-- **Chill Night** (#0b1026) / **Hype Night** (#17040f): the page background. The background fades between them over 0.5 s.
-- **Moon White ink** (#f2f5ff): all main text, and the focus outline colour.
-- **Chill muted** (#aab3d6) / **Hype muted** (#e3b3c8): secondary text, legends and descriptions.
-- **Glass** (white at 7%), **Glass Raised** (white at 12%), **Glass Line** (white at 14%): surfaces, the switch track and 1 px borders.
-- **On-accent** (#06121f chill / #1d0410 hype): text on gradient fills.
+- **Pale Felt / Black Felt** (`felt-day`, `felt-night`): the board surface everywhere, under the grain and rib textures. Also the saved sheet.
+- **Letter Black / Letter White** (`letter-day`, `letter-night`): letter pieces at full strength: wordmark, plan titles, hover state of dim letters.
+- **Unchosen Letter** (`dim-day`, `dim-night`): unchosen choices, row labels, meta lines, idle actions, footer.
+- **Small Print** (`print-day`, `print-night`): descriptions, tips, notices, empty states.
+- **On Accent** (`on-accent-day`, `on-accent-night`): letters and tick on the solid block and checked checkbox.
+- **Oak** (`oak`) with **Oak Edge** (`oak-edge`): the fixed frame around the viewport and the saved sheet's frame; Oak is also the theme-color, so the browser chrome reads as the top rail of the frame.
 
 ### Named Rules
-**The Mood Rule.** Every accent use reads `--a1/--a2/--a3`. No component may hard-code a chill or hype hue, or the vibe switch stops repainting it.
+**The Accent Letter Rule.** Colour appears only as accent letters (and their dash piece or tick) or as the one solid block. Nothing else is tinted.
 
-**The Three-Light Rule.** An accent fill is always the `135deg` gradient `--a1 → --a2` (the main button adds `--a3`), never a flat accent fill. Since 2026-12-07 the gradient fill is reserved for the one main button on screen ("Find the function" on the settings screen, "Send to the group chat" on the plan screen), the logo tile and the "set" check. Selected choices, the huzz track, the saved state and the count pill use solid Moon White instead.
+**The One Accent Rule.** Exactly one accent is live at a time: gold for chill, red for hype, each with its own day and night value. Never show both.
+
+**The No Gradient Rule.** No gradients, glow or glass anywhere: not on surfaces, buttons, text or the backdrop. Texture comes from the drawn felt only.
 
 ## Typography
 
-**Display Font:** Figtree 700 (self-hosted variable font, weights 400–700), falling back to system-ui
-**Body Font:** Figtree 400
+**Display Font:** Barlow Condensed 500/600 (with Arial Narrow, sans-serif), self-hosted, OFL
+**Body Font:** Atkinson Hyperlegible 400/700 (with system-ui, sans-serif), self-hosted, OFL
 
-**Character:** A single friendly geometric sans. The loudness comes from weight, uppercase and tight tracking, not from a second typeface.
+**Character:** Barlow Condensed in uppercase with open tracking is the plastic letter set; Atkinson Hyperlegible is the legible small print a person would pencil underneath.
 
 ### Hierarchy
-- **Display** (700, 30 px, line-height 1, -0.03em, UPPERCASE): the "FUNCTION" wordmark and the sheet titles (22 px).
-- **Headline** (700, 22 px, 1.15, -0.02em): plan card titles; long names wrap anywhere. The main button uses 21 px uppercase.
-- **Body** (400, 16 px, 1.45): descriptions in the muted colour.
-- **Label** (700, 12 px, +0.09em, UPPERCASE): fieldset legends, step names and the "tip" label.
+- **Display** (600, 2.25rem, line-height 1, 0.14em): the FUNCTION wordmark.
+- **Headline** (600, 2rem to 2.125rem, 1.05 to 1.08): plan header ("The function is set") and each plan line title; the saved sheet heading.
+- **Title** (500 to 600, 1.375rem to 1.625rem): the board's question (500), setting choices, the solid block, Run it back, saved items.
+- **Label** (600, 1rem to 1.0625rem, 0.12em, uppercase): hanging row labels and plan line labels.
+- **Body** (Atkinson 400, 1rem, 1.5): descriptions, tips, notices; descriptions cap at 34em.
+- **Small** (Atkinson 700, 0.875rem): meta lines and the Swap / Save / Never again actions; footer at 0.8125rem.
 
 ### Named Rules
-**The Shout Rule.** Uppercase belongs to display, labels and the main button. Idea titles and descriptions stay in sentence case so they read like a friend talking.
+**The Letter Piece Rule.** Anything that is a word on the board (labels, choices, headings, buttons, toasts) is Barlow Condensed, uppercase, tracked at least 0.07em, with the small letter shadow. Running sentences are Atkinson, never letter pieces.
 
 ## Layout
 
-One centred column, `max-width: 540px`, padded 16 px at the sides and respecting safe areas at the top and bottom. The controls stack in a 14 px gap grid. Each choice group is an equal-width segmented grid (2, 3 or 4 columns, 6 px gaps). The plan is a three-card list with 12 px gaps. The Saved list is a bottom sheet (`<dialog>`, max 82dvh). Toasts are pill-shaped and sit at the bottom centre.
+A single column board, max 560px, centred, with 20px side gutters and the oak frame (8px, grown to the safe-area insets top and bottom) fixed over the viewport edge. Setting rows and plan lines share one grid: a 4rem hanging label column, an 8px gap, then the content. Setting rows sit 6px apart; plan lines 26px apart; major blocks about 18px apart; the plan actions 30px below the last line. Below a 19rem container width the label column collapses and labels sit above their letters. When a plan is up, the settings fold to one summary line of letters with a Change action, so the plan leads.
 
 ## Elevation & Depth
 
-Depth comes from light, not from shadows. Three huge blurred colour blobs (70vmax, 90 px blur, 16–42% opacity) drift slowly behind the page: 18–28 s per cycle in chill, 9 s in hype. The cards are frosted glass over them. The only real shadow is the coloured glow under the main button.
+The board is flat. Depth is physical and tiny: letters cast a 1px shadow onto the felt, the oak frame has an inset edge and a short inset shade where it overhangs the felt, and the solid block sits slightly proud with a soft 2px drop. The saved sheet slides up from the bottom over a dark scrim.
 
 ### Shadow Vocabulary
-- **Go glow** (`box-shadow: 0 10px 34px -10px var(--a2)`): under the "Find the function" button. In hype it pulses out to `0 10px 48px -6px` every 1.4 s.
-- **Ambient blobs** (`filter: blur(90px)` on `--a1/--a2/--a3` discs): the page atmosphere.
+- **Letter cast** (`text-shadow: 0 1px 1px rgba(0,0,0,.22)` day, `rgba(0,0,0,.7)` night): every letter piece except letters on the solid block and toast.
+- **Frame overhang** (`box-shadow: inset 0 0 0 1px oak-edge, inset 0 3px 5px -1px rgba(0,0,0,.35)`): the viewport frame only.
+- **Block lift** (`box-shadow: 0 2px 3px rgba(0,0,0,.3)`): the solid block only.
 
 ### Named Rules
-**The Intentional Glow Rule.** The coloured glow (blobs and the button glow) is the brand's party light. The owner asked for a loud party look. Keep it, tie it to the mood variables, and don't add glows anywhere else.
+**The Felt Is The Floor Rule.** No surface is raised above the felt except the one solid block and the saved sheet. No floating panels, no layered cards.
 
 ## Shapes
 
-Soft, chunky rounding throughout: 12 px (card buttons, tips), 14 px (choices, switch, notices), 16 px (the logo tile, ghost buttons), 18 px (the main button), 20 px (plan cards), 24 px (top corners of the sheet), pills for badges, counts and toasts. Borders are 1 px Glass Line. The logo is an `f(x)` tile turned -6°.
+Square plastic. Corners are 0 everywhere except the solid block and toast (3px) and the checkbox (2px). No borders around content; the only strokes are the oak frame, the 3px checkbox outline, the 3px dash piece under a chosen letter, and the faint 1px rule between saved items.
 
 ## Components
 
-### Buttons
-- **Find the function (primary):** a 64 px tall full-width three-stop gradient with uppercase 21 px text and the go glow. Pressing it scales to 0.97. When disabled it is desaturated and dimmed. In hype it pulses.
-- **Ghost:** Glass Raised fill with a 1 px line, 52 px tall ("Send to the group chat"), or a 40 px small version ("Close", "Bring them back").
-- **Card actions:** transparent, 1 px line, 44 px tall, sharing a row equally. When pressed they turn solid `--a2`.
-- **Focus:** a 3 px Moon White outline, offset 2 px, on every interactive element.
+### The Solid Block
+The only solid shape on the board: full width, accent fill, on-accent letters, 4rem tall, 3px corners, block lift. Used for "Find the function" and "Send to the group chat". Press scales to 0.97; busy state drops to 0.55 opacity. While settings are reopened over a plan, Send steps back to plain letters and the roll action leads.
 
-### Segmented choices
-- **Style:** hidden radio inputs over 48 px Glass tiles with 14 px corners and bold centred labels.
-- **Selected:** solid Moon White with night-coloured text (changed 2026-12-07 so the gradient belongs to the one main button). Pressing scales to 0.97.
+### Setting Rows
+A hanging row label (NIGHT, WHO, VIBE, SPEND, HUZZ) then the choices as letters, each at least 3rem square for touch. Unchosen letters are dim; hover (fine pointers only) brings them to full letter colour. Chosen letters turn accent and a 3px accent dash piece scales in under them (0.18s). Press scales to 0.96. Focus is a 3px accent outline.
 
-### Huzz switch
-A 60 px Glass row: a bold title and a small muted subtitle, with a 54×32 track on the right. When on, the track takes the accent gradient and the knob slides 22 px and turns on-accent.
+### Checkbox
+A 28px square with a 3px dim stroke and 2px corners; checked fills accent and draws an on-accent tick (stroke-dashoffset, 0.2s). Its text is a letter piece that turns accent when checked.
 
-### Plan cards
-Frosted Glass at 20 px radius with a 14 px blur. Each card has a step label, an optional Boise badge (Electric Teal outline), a 22 px title, a muted description, an optional tip box (Glass Raised, 12 px radius) and an action row.
+### Plan Lines
+Three hanging lines, no containers: accent label (FIRST, FOOD, FINISH), the title in headline letters, then small print (meta, description, tip with an accent bold lead), then plain text actions. A line that cannot change shakes horizontally (0.32s) with the reason in the toast.
 
-### Slot-machine reveal (signature)
-While a plan spins, the titles flicker at 55% opacity with a 0.6 px blur. Then each card "lands" in turn: `scale(.94)` springs to rest with `cubic-bezier(.2, 1.6, .4, 1)` over 0.35 s, plus a 12 ms vibration. The overshoot is deliberate; it is the jackpot moment.
+### Text Actions
+Swap / Save / Never again, Close, Bring them back: small bold text with an optional plain stroke icon, 44px tall, no box. Idle is dim; pressed or saved state turns accent and fills the icon.
 
-### Plan screen (2026-12-07)
-Rolling a plan folds the settings into one summary row ("4 people · Chill · Cheap" + Change) so only the plan is on screen. The heading reads "Finding the function" while the cards spin, then flips to "The function is set" with a popped gradient check and a [14, 60, 28] vibration: the peak moment. Below the cards, "Send to the group chat" is the gradient main button and "Run it back" a ghost button with a spinner while it rolls. Swapping when only one idea fits shakes the card and says why.
+### Saved Sheet
+A bottom sheet of the same felt with an oak frame on three sides and square corners, sliding up with the drawer curve (0.32s in, 0.2s out) over a `rgba(10,8,6,.6)` scrim. Saved items are rows of letters with small print beneath, separated by a faint rule.
 
-### Saved sheet
-A bottom `<dialog>` tinted 88% background and 12% white, with a 60% black backdrop. The rows are Glass list items, and a "hidden ideas" footer row offers "Bring them back".
+### Toast
+A short strip of letters in inverted colours (felt letters on a letter-colour strip, 3px corners) near the bottom frame edge; it rises 12px and fades in.
+
+### Spelling Motion
+Each letter is its own piece. On a roll, every line is laid out at once and the letters are pressed in left to right: from `translateY(-5px) scale(1.06)` and opacity 0, 0.22s ease-out, staggered per letter by up to 18ms (shortened so a line spells in about 420ms), each line starting 340ms after the last. Small print fades in (0.24s) after its title lands, with a 10ms vibration per line. The win: the header is respelled "The function is set" with SET in accent, the board knocks down 1.5px (0.16s), and the phone vibrates (14, 60, 28ms). In the hype vibe every letter piece carries a fixed per-letter tilt between -3.5 and 4 degrees. Under reduced motion letters are simply there and only colour and opacity fade (0.15s).
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** take every accent from `--a1/--a2/--a3` so chill/hype repaints it.
-- **Do** keep controls thumb-sized: at least 44 px for actions, 48 px for choices, 64 px for the main button.
-- **Do** keep the slot-machine overshoot on the card landing, and keep `prefers-reduced-motion` turning every animation off.
-- **Do** keep the update to the `theme-color` meta tag when the vibe changes, so the phone's chrome matches.
+- **Do** build every new control as letters on the board: a hanging label plus letter choices, or a plain text action.
+- **Do** mark state with accent letters and a dash piece or tick, never with a filled chip.
+- **Do** keep the felt texture as the SVG fractal-noise grain plus the 7px rib pattern via data URIs.
+- **Do** give every touch target at least 44px (letter choices 3rem).
+- **Do** swap the accent by vibe and by scheme together: chill gold or hype red, each with its own day and night value.
+- **Do** keep reduced motion to instant letters with colour and opacity fades only.
 
 ### Don't:
-- **Don't** bring in the SoftLocked cyan/magenta palette or its glitch styling; Function has its own identity.
-- **Don't** spread glow beyond the background blobs and the main button.
-- **Don't** add a second typeface; loudness comes from weight and case.
-- **Don't** use flat accent fills where the gradient is the convention (except the pressed "saved" state).
+- **Don't** use gradients, glow or glass anywhere.
+- **Don't** wrap content in boxes or cards; plan lines and settings hang on the felt.
+- **Don't** add a second solid block or colour any surface; colour lives only in accent letters and the one solid block.
+- **Don't** round corners beyond 3px.
+- **Don't** set running sentences in Barlow Condensed caps, or words on the board in Atkinson.

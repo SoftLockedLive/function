@@ -98,7 +98,7 @@
 
   // Letters: each character is its own piece so it can be pushed in. Screen readers get the
   // plain text from a hidden twin; the pieces are aria-hidden.
-  const TILT = [-3.5, -2, -0.5, 1, 2.5, 4];
+  const TILT = [-5, -3, -1, 1.5, 3.5, 5];
   function spell(node, text, animate, hot) {
     node.textContent = "";
     let i = 0;
