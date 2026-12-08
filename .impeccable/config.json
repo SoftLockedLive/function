@@ -2,22 +2,6 @@
   "detector": {
     "ignoreRules": [],
     "ignoreFiles": [],
-    "ignoreValues": [
-      {
-        "rule": "dark-glow",
-        "value": "*",
-        "files": [
-          "site/index.html"
-        ],
-        "createdAt": "2026-11-25T01:05:51.643Z",
-        "reason": "user confirmed 2026-11-24: deliberate part of this app's look (party glow)"
-      },
-      {
-        "rule": "bounce-easing",
-        "value": "cubic-bezier(.2, 1.6, .4, 1)",
-        "createdAt": "2026-11-25T01:05:51.647Z",
-        "reason": "user confirmed 2026-11-24: deliberate part of this app's look (slot-machine card landing)"
-      }
-    ]
+    "ignoreValues": []
   }
 }

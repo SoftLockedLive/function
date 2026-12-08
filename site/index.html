@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Function</title>
 <meta name="description" content="Can't decide what to do tonight? Function builds the plan: something to do, somewhere to eat, and a way to end it.">
-<meta name="theme-color" content="#0b1026">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#8a5c33">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://function.softlockedlive.com/">
 <meta property="og:title" content="Function">
@@ -13,31 +14,28 @@
 <meta property="og:image" content="https://function.softlockedlive.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Function: something to do, somewhere to eat, a way to end the night.">
+<meta property="og:image:alt" content="A felt letterboard that reads: Tonight's function. First, sunset at Camel's Back. Food, Boise Fry Company. Finish, fire pit and bad stories.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>
-  // Paint the saved vibe before anything shows, so hype never flashes chill first.
+  // Set the saved vibe before the first paint, so hype letters never flash chill first.
   try { var v = (JSON.parse(localStorage.getItem("fx.settings")) || {}).vibe;
-    if (v === "hype") { document.documentElement.dataset.vibe = "hype"; document.querySelector('meta[name="theme-color"]').content = "#17040f"; } } catch (e) {}
+    if (v === "hype") document.documentElement.dataset.vibe = "hype"; } catch (e) {}
 </script>
 </head>
 <body>
-<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
-
-<main>
+<main class="board">
   <header class="top">
-    <div class="logo" aria-hidden="true">f(x)</div>
-    <div>
-      <h1>Function</h1>
-      <p class="tag">What's the function tonight?</p>
-    </div>
+    <h1 class="wordmark">Function</h1>
     <button class="saved-btn" id="savedBtn" type="button">Saved <span id="savedCount">0</span></button>
   </header>
+
+  <p class="ask" id="ask">What's the function tonight?</p>
 
   <button type="button" class="summary" id="summary" aria-expanded="false" aria-controls="controls" hidden>
     <span class="summary-text" id="summaryText"></span>
@@ -45,53 +43,65 @@
   </button>
 
   <form id="controls" class="controls" autocomplete="off">
-    <fieldset class="seg two">
-      <legend>What kind of night</legend>
-      <label><input type="radio" name="mode" value="hang" checked><span>Hangout</span></label>
-      <label><input type="radio" name="mode" value="date"><span>Double date</span></label>
+    <fieldset class="row">
+      <legend class="sr">What kind of night</legend>
+      <span class="row-label" aria-hidden="true">Night</span>
+      <div class="opts">
+        <label><input type="radio" name="mode" value="hang" checked><span>Hangout</span></label>
+        <label><input type="radio" name="mode" value="date"><span>Double date</span></label>
+      </div>
     </fieldset>
 
-    <fieldset class="seg four" id="peopleSet">
-      <legend>How many people</legend>
-      <label><input type="radio" name="people" value="2"><span>2</span></label>
-      <label><input type="radio" name="people" value="3"><span>3</span></label>
-      <label><input type="radio" name="people" value="4" checked><span>4</span></label>
-      <label><input type="radio" name="people" value="5"><span>5+</span></label>
+    <fieldset class="row" id="peopleSet">
+      <legend class="sr">How many people</legend>
+      <span class="row-label" aria-hidden="true">Who</span>
+      <div class="opts">
+        <label><input type="radio" name="people" value="2"><span>2</span></label>
+        <label><input type="radio" name="people" value="3"><span>3</span></label>
+        <label><input type="radio" name="people" value="4" checked><span>4</span></label>
+        <label><input type="radio" name="people" value="5"><span>5+</span></label>
+      </div>
     </fieldset>
 
-    <fieldset class="seg two">
-      <legend>Vibe</legend>
-      <label><input type="radio" name="vibe" value="chill" checked><span>Chill night</span></label>
-      <label><input type="radio" name="vibe" value="hype"><span>Hype night</span></label>
+    <fieldset class="row">
+      <legend class="sr">Vibe</legend>
+      <span class="row-label" aria-hidden="true">Vibe</span>
+      <div class="opts">
+        <label><input type="radio" name="vibe" value="chill" checked><span>Chill</span></label>
+        <label><input type="radio" name="vibe" value="hype"><span>Hype</span></label>
+      </div>
     </fieldset>
 
-    <fieldset class="seg three">
-      <legend>Budget</legend>
-      <label><input type="radio" name="budget" value="0"><span>Free</span></label>
-      <label><input type="radio" name="budget" value="1" checked><span>Cheap</span></label>
-      <label><input type="radio" name="budget" value="2"><span>Bougie</span></label>
+    <fieldset class="row">
+      <legend class="sr">Budget</legend>
+      <span class="row-label" aria-hidden="true">Spend</span>
+      <div class="opts">
+        <label><input type="radio" name="budget" value="0"><span>Free</span></label>
+        <label><input type="radio" name="budget" value="1" checked><span>Cheap</span></label>
+        <label><input type="radio" name="budget" value="2"><span>Bougie</span></label>
+      </div>
     </fieldset>
 
-    <label class="switch" id="huzzRow">
-      <span class="switch-text"><b>Huzz</b><small>Girls are coming</small></span>
-      <input type="checkbox" name="huzz">
-      <span class="track" aria-hidden="true"></span>
-    </label>
+    <div class="row" id="huzzRow">
+      <span class="row-label" aria-hidden="true">Huzz</span>
+      <label class="check">
+        <input type="checkbox" name="huzz">
+        <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span class="check-text">Girls are coming</span>
+      </label>
+    </div>
 
-    <button class="go" id="go" type="submit"><span class="spinner" aria-hidden="true"></span><span class="go-label">Find the function</span></button>
+    <button class="go" id="go" type="submit"><span class="go-label">Find the function</span></button>
   </form>
 
   <p class="notice" id="notice" hidden></p>
 
   <section class="plan" id="plan" aria-labelledby="planTitle" hidden>
-    <h2 class="plan-title" id="planTitle" aria-live="polite">
-      <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-      <span id="planTitleText">Tonight's function</span>
-    </h2>
-    <ol class="cards" id="cards"></ol>
+    <h2 class="plan-title" id="planTitle" aria-live="polite"><span class="sr" id="planTitleText">Tonight's function</span><span class="letters" id="planTitleLetters" aria-hidden="true"></span></h2>
+    <ol class="lines" id="cards"></ol>
     <div class="plan-actions">
-      <button type="button" class="cta" id="share"><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span id="shareLabel">Send to the group chat</span></button>
-      <button type="button" class="ghost" id="again"><span class="spinner" aria-hidden="true"></span><span class="again-label">Run it back</span></button>
+      <button type="button" class="go send" id="share"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span id="shareLabel">Send to the group chat</span></button>
+      <button type="button" class="again" id="again"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg><span class="again-label">Run it back</span></button>
     </div>
   </section>
 
@@ -103,13 +113,13 @@
 <dialog id="savedSheet" class="sheet" aria-labelledby="savedTitle">
   <div class="sheet-head">
     <h2 id="savedTitle">Saved</h2>
-    <button type="button" class="ghost small" id="savedClose">Close</button>
+    <button type="button" class="text-btn" id="savedClose">Close</button>
   </div>
   <ul class="saved-list" id="savedList"></ul>
-  <p class="empty" id="savedEmpty">Nothing saved yet. Tap the heart on an idea to keep it here.</p>
+  <p class="empty" id="savedEmpty">Nothing saved yet. Tap Save on an idea to keep it here.</p>
   <div class="hidden-row" id="hiddenRow" hidden>
     <span id="hiddenText"></span>
-    <button type="button" class="ghost small" id="hiddenReset">Bring them back</button>
+    <button type="button" class="text-btn" id="hiddenReset">Bring them back</button>
   </div>
 </dialog>
 

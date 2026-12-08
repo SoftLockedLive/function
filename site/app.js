@@ -96,85 +96,139 @@
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const cards = $("#cards");
 
+  // Letters: each character is its own piece so it can be pushed in. Screen readers get the
+  // plain text from a hidden twin; the pieces are aria-hidden.
+  const TILT = [-3.5, -2, -0.5, 1, 2.5, 4];
+  function spell(node, text, animate, hot) {
+    node.textContent = "";
+    let i = 0;
+    text.split(" ").forEach((word, wi) => {
+      if (wi) node.append(" ");
+      const w = el("span", "w");
+      for (const c of word) {
+        const ch = el("span", "ch", c);
+        ch.style.setProperty("--r", TILT[(c.charCodeAt(0) + i) % TILT.length] + "deg");
+        if (animate) { ch.style.setProperty("--i", i); ch.classList.add("in"); }
+        i++;
+        w.append(ch);
+      }
+      if (hot && hot === word) w.classList.add("hot");
+      node.append(w);
+    });
+    return i;
+  }
+  function icon(d) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("class", "icon");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", d);
+    svg.append(path);
+    return svg;
+  }
+  const ICONS = {
+    swap: "M4 8h13l-3.5-3.5M20 16H7l3.5 3.5",
+    save: "M7 4h10v16l-5-4-5 4z",
+    never: "M6 6l12 12M18 6L6 18",
+  };
+  function actionButton(kind, label) {
+    const b = el("button");
+    b.type = "button";
+    b.append(icon(ICONS[kind]), el("span", "", label));
+    return b;
+  }
+
   function buildCards() {
     cards.textContent = "";
     SLOTS.forEach((slot, i) => {
-      const li = el("li", "card");
-      const top = el("div", "card-top");
-      top.append(el("span", "step", `${i + 1} · ${slot.label}`), el("span", "badge cost"), el("span", "badge boise", "Boise"));
+      const li = el("li", "part");
+      const title = el("h3");
+      title.append(el("span", "sr"), el("span", "letters"));
+      title.lastChild.setAttribute("aria-hidden", "true");
+      const body = el("div");
+      const after = el("div", "after");
       const tip = el("p", "tip");
-      tip.append(el("b", "", ""), el("span"));
-      const actions = el("div", "card-actions");
-      const again = el("button", "", "Swap");
-      const heart = el("button", "", "Save");
-      const hide = el("button", "", "Never again");
-      [again, heart, hide].forEach((b) => (b.type = "button"));
+      tip.append(el("b", "", ""), " ", el("span"));
+      const actions = el("div", "part-actions");
+      const again = actionButton("swap", "Swap");
+      const heart = actionButton("save", "Save");
+      const hide = actionButton("never", "Never again");
       again.addEventListener("click", () => rerollOne(i));
       heart.addEventListener("click", () => toggleSave(i));
       hide.addEventListener("click", () => hideIdea(i));
       actions.append(again, heart, hide);
-      li.append(top, el("h3"), el("p", "desc"), tip, actions);
+      after.append(el("p", "meta"), el("p", "desc"), tip, actions);
+      body.append(title, after);
+      li.append(el("span", "part-label", slot.label), body);
       cards.append(li);
     });
   }
+  function setTitle(li, text, animate) {
+    li.querySelector("h3 .sr").textContent = text;
+    return spell(li.querySelector("h3 .letters"), text, animate);
+  }
 
-  function renderCard(i) {
+  function renderCard(i, animate) {
     const li = cards.children[i];
     const entry = plan[i];
     const q = (s) => li.querySelector(s);
-    li.classList.remove("spin");
     if (!entry) {
-      q("h3").textContent = "Nothing left here";
+      setTitle(li, "Nothing left here", false);
+      q(".meta").hidden = q(".tip").hidden = q(".part-actions").hidden = true;
       q(".desc").textContent = "You've hidden every idea that fits. Open Saved to bring them back.";
-      q(".cost").hidden = q(".boise").hidden = q(".tip").hidden = q(".card-actions").hidden = true;
-      return;
+      return 0;
     }
     const { idea, tip } = entry;
-    q("h3").textContent = idea.title;
+    const n = setTitle(li, idea.title, animate);
+    q(".meta").hidden = false;
+    q(".meta").textContent = COST[idea.cost] + (idea.local ? " · Boise spot" : "");
     q(".desc").textContent = idea.desc;
-    q(".cost").hidden = false;
-    q(".cost").textContent = COST[idea.cost];
-    q(".boise").hidden = !idea.local;
     q(".tip").hidden = !tip;
-    q(".tip b").textContent = settings.mode === "date" ? "Date tip" : "Huzz tip";
+    q(".tip b").textContent = settings.mode === "date" ? "Date tip:" : "Huzz tip:";
     q(".tip span").textContent = tip;
-    q(".card-actions").hidden = false;
-    const heart = q(".card-actions").children[1];
+    q(".part-actions").hidden = false;
+    const heart = q(".part-actions").children[1];
     const on = saved.has(idea.id);
-    heart.textContent = on ? "Saved" : "Save";
+    heart.lastChild.textContent = on ? "Saved" : "Save";
     heart.setAttribute("aria-pressed", String(on));
+    return n;
   }
 
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Slot-machine reveal: titles flicker, then each card lands in turn.
+  // The reveal: each line is spelled out letter by letter, as if pushed into the felt,
+  // one line after another. The small print fades in once its title is up.
   function reveal(indexes) {
     return Promise.all(indexes.map((i, order) => new Promise((done) => {
       const li = cards.children[i];
-      if (still || !plan[i]) { renderCard(i); return done(); }
-      const titles = ideas[SLOTS[i].key].map((x) => x.title);
-      const h3 = li.querySelector("h3");
-      li.classList.add("spin");
-      li.querySelector(".desc").textContent = " ";
-      li.querySelector(".tip").hidden = true;
-      const timer = setInterval(() => { h3.textContent = titles[Math.floor(Math.random() * titles.length)]; }, 70);
+      li.classList.remove("spelling");
+      if (still || !plan[i]) { renderCard(i, false); return done(); }
+      // Everything is laid out at once so nothing jumps; only the timing is staggered.
+      const n = renderCard(i, true);
+      const step = Math.min(18, 420 / Math.max(n, 1));
+      const base = 80 + order * 340;
+      const end = base + n * step + 140;
+      li.style.setProperty("--step", step + "ms");
+      li.style.setProperty("--base", base + "ms");
+      li.style.setProperty("--after", end + "ms");
+      void li.offsetWidth;
+      li.classList.add("spelling");
       setTimeout(() => {
-        clearInterval(timer);
-        renderCard(i);
-        li.classList.remove("land"); void li.offsetWidth; li.classList.add("land");
-        if (navigator.vibrate) navigator.vibrate(12);
+        li.classList.remove("spelling");
+        if (navigator.vibrate) navigator.vibrate(10);
         done();
-      }, 520 + order * 320);
+      }, end + 260);
     })));
   }
 
-  // While a plan rolls, both roll buttons spin and say why they can't be tapped.
+  // While a plan rolls, both roll buttons dim and say why they can't be tapped.
   function setBusy(on) {
     for (const b of [$("#go"), $("#again")]) {
       b.disabled = on;
       b.classList.toggle("busy", on);
     }
-    $("#go .go-label").textContent = on ? "Finding it" : plan.some(Boolean) ? "Run it back" : "Find the function";
+    $("#go .go-label").textContent = on ? "Finding it..." : plan.some(Boolean) ? "Run it back" : "Find the function";
     $("#again .again-label").textContent = on ? "Rolling" : "Run it back";
   }
   // The plan screen: settings fold into one summary line, so the plan is all you see.
@@ -187,9 +241,11 @@
       section.classList.remove("enter"); void section.offsetWidth; section.classList.add("enter");
     }
   }
-  function setLocked(on) {
+  function setLocked(on, animate) {
     $("#plan").classList.toggle("locked", on);
-    $("#planTitleText").textContent = on ? "The function is set" : "Finding the function";
+    const text = on ? "The function is set" : "Spelling it out";
+    $("#planTitleText").textContent = text;
+    spell($("#planTitleLetters"), text, animate && !still, on ? "set" : "");
   }
 
   async function rollAll() {
@@ -199,7 +255,7 @@
     plan = SLOTS.map((s) => pick(s.key, settings));
     setHash();
     setBusy(true);
-    setLocked(false);
+    setLocked(false, false);
     showPlan(true);
     window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
     await reveal([0, 1, 2]);
@@ -208,9 +264,13 @@
     win();
   }
   // Peak-end: the last card landing is the jackpot, so it gets its own beat.
+  // The header is respelled with SET in the accent, and the board takes a small knock.
   function win() {
-    setLocked(true);
+    setLocked(true, true);
     if (navigator.vibrate) navigator.vibrate([14, 60, 28]);
+    if (still) return;
+    const board = $(".board");
+    setTimeout(() => { board.classList.remove("knock"); void board.offsetWidth; board.classList.add("knock"); }, 360);
   }
   async function rerollOne(i) {
     if (rolling) return;
@@ -264,7 +324,7 @@
       const txt = el("div", "txt");
       const slot = SLOTS.find((s) => s.key === idea.slot);
       txt.append(el("b", "", idea.title), el("small", "", `${slot.label} · ${COST[idea.cost]}${idea.local ? " · Boise" : ""}`));
-      const rm = el("button", "ghost small", "Remove");
+      const rm = el("button", "text-btn", "Remove");
       rm.type = "button";
       rm.addEventListener("click", () => {
         saved.delete(id);
@@ -376,8 +436,6 @@
     $("#peopleSet").hidden = date;   // a double date is always four
     $("#huzzRow").hidden = date;     // and the answer to "are girls coming" is yes
     document.documentElement.dataset.vibe = settings.vibe;
-    const theme = document.querySelector('meta[name="theme-color"]');
-    if (theme) theme.content = settings.vibe === "hype" ? "#17040f" : "#0b1026";
   }
   form.addEventListener("change", () => {
     settings.mode = form.mode.value;
@@ -416,13 +474,13 @@
   renderSavedCount();
   if (loadHash()) {
     showPlan(false);
-    setLocked(true);
+    setLocked(true, false);
     setBusy(false);
     if (fromLink) {
       $("#notice").hidden = false;
       $("#notice").textContent = "This plan came from a link. Run it back to roll your own.";
     }
-    [0, 1, 2].forEach(renderCard);
+    [0, 1, 2].forEach((i) => renderCard(i));
   }
   if ("serviceWorker" in navigator && window.isSecureContext) {
     navigator.serviceWorker.register("sw.js").catch(() => {});

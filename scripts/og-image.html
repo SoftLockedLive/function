@@ -1,28 +1,24 @@
 <!doctype html>
 <!-- Source for site/og-image.png (1200x630 link preview). Render: node scripts/og-image.mjs -->
 <html><head><meta charset="utf-8"><style>
-@font-face { font-family: "Figtree"; font-weight: 400 700; src: url(../site/fonts/figtree.woff2) format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url(../site/fonts/barlow-condensed-600.woff2) format("woff2"); }
 html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
-body { background: #0b1026; color: #f2f5ff; font-family: Figtree, sans-serif; position: relative; }
-.glow { position: absolute; border-radius: 50%; filter: blur(110px); }
-.g1 { width: 760px; height: 760px; background: #8b9cff; opacity: .32; left: -300px; top: -420px; }
-.g2 { width: 700px; height: 700px; background: #3b82f6; opacity: .3; right: -260px; bottom: -480px; }
-.wrap { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 520px; gap: 48px; padding: 72px 72px; align-items: center; }
-.logo { width: 112px; height: 112px; border-radius: 30px; display: grid; place-items: center; background: linear-gradient(135deg, #5eead4, #8b9cff); color: #06121f; font: italic 700 46px/1 Figtree; letter-spacing: -.04em; transform: rotate(-6deg); }
-h1 { margin: 34px 0 10px; font-size: 112px; line-height: .9; letter-spacing: -.04em; text-transform: uppercase; }
-p { margin: 0; font-size: 34px; color: #aab3d6; }
-ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-li { padding: 22px 26px; border-radius: 24px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); }
-small { display: block; font-size: 17px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5eead4; }
-b { display: block; margin-top: 4px; font-size: 32px; letter-spacing: -.02em; }
+body { background-color: #1c1b1a; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='7'%3E%3Crect y='5' width='8' height='1' fill='%23000' fill-opacity='.55'/%3E%3Crect y='6' width='8' height='1' fill='%23fff' fill-opacity='.05'/%3E%3C/svg%3E"); color: #f2f0ea; font: 600 20px "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .08em; text-shadow: 0 2px 2px rgba(0,0,0,.7); position: relative; }
+body::after { content: ""; position: absolute; inset: 0; border: 22px solid #8a5c33; box-shadow: inset 0 0 0 2px #6b4524, inset 0 6px 10px -2px rgba(0,0,0,.4); }
+.wrap { position: absolute; inset: 22px; padding: 56px 74px; }
+h1 { margin: 0 0 40px; font-size: 92px; line-height: 1; letter-spacing: .14em; font-weight: 600; }
+h1 b { color: #f0bd3a; }
+ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+li { display: grid; grid-template-columns: 190px 1fr; align-items: baseline; }
+small { font-size: 34px; color: #f0bd3a; letter-spacing: .12em; }
+span { font-size: 64px; line-height: 1; }
 </style></head><body>
-<div class="glow g1"></div><div class="glow g2"></div>
 <div class="wrap">
-  <div><div class="logo">f(x)</div><h1>Function</h1><p>What's the function tonight?</p></div>
+  <h1>Tonight's <b>function</b></h1>
   <ol>
-    <li><small>1 · First</small><b>Sunset at Camel's Back</b></li>
-    <li><small>2 · Food</small><b>Boise Fry Company</b></li>
-    <li><small>3 · Finish</small><b>Fire pit and bad stories</b></li>
+    <li><small>First</small><span>Sunset at Camel's Back</span></li>
+    <li><small>Food</small><span>Boise Fry Company</span></li>
+    <li><small>Finish</small><span>Fire pit and bad stories</span></li>
   </ol>
 </div>
 </body></html>

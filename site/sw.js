@@ -1,7 +1,7 @@
 // Keeps Function working with no signal. Files are served from the cache straight away
 // and refreshed in the background, so a new version shows up on the next open.
-const CACHE = "function-v2";
-const FILES = ["./", "style.css", "app.js", "ideas.js", "manifest.json", "icon.svg", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "fonts/figtree.woff2"];
+const CACHE = "function-v3";
+const FILES = ["./", "style.css", "app.js", "ideas.js", "manifest.json", "icon.svg", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "fonts/barlow-condensed-500.woff2", "fonts/barlow-condensed-600.woff2", "fonts/atkinson-400.woff2", "fonts/atkinson-700.woff2"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
